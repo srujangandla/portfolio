@@ -27,6 +27,10 @@
 }
 
 @media (max-width: 768px) {
+  .nav-container nav {
+    display: contents;
+  }
+
   .nebula-3,
   .nebula-4 {
     display: none;
