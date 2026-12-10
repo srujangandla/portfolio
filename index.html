@@ -37,13 +37,13 @@
     <meta name="twitter:image" content="https://srujangandla.vercel.app/assets/og-image.png" />
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#0A0A0B" />
+    <meta name="theme-color" content="#080B14" />
 
-    <!-- Google Fonts: Inter (400, 600, 800) -->
+    <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -51,7 +51,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230A0A0B'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='800' font-size='16'>S</text></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23080B14'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%2360A5FA' font-family='monospace' font-weight='700' font-size='16'>S</text></svg>"
     />
 
     <!-- Stylesheets (Bundled & minified by Vite) -->
@@ -60,8 +60,8 @@
   </head>
 
   <body>
-    <!-- Space Theme Background Layers (Monochrome: Black, Grey, White — Back-to-Front) -->
-    <!-- Layer 2: Nebula (3-4 large blurred radial blobs with slow transform-only drift) -->
+    <!-- Galaxy Background System (Deep Space Navy + Nebula + Milky Way + Starfield + Horizon) -->
+    <!-- Layer 2: Soft Blue/Violet Atmospheric Nebula Blobs -->
     <div class="space-nebula" id="spaceNebula" aria-hidden="true">
       <div class="nebula-blob nebula-1"></div>
       <div class="nebula-blob nebula-2"></div>
@@ -69,36 +69,32 @@
       <div class="nebula-blob nebula-4"></div>
     </div>
 
-    <!-- Layer 3: Milky-Way Diagonal Band (35vh, rotated -20deg, soft radial fade) -->
+    <!-- Layer 3: Milky-Way Diagonal Cosmic Band -->
     <div class="space-milkyway-container" id="spaceMilkyway" aria-hidden="true">
       <div class="space-milkyway-band"></div>
     </div>
 
-    <!-- Layer 4: Moving White-Dot Starfield Background Canvas -->
+    <!-- Layer 4: Multi-Layer Starfield, Bokeh, Shooting Stars & Constellations Canvas -->
     <canvas id="starfield" aria-hidden="true"></canvas>
 
-    <!-- Layer 5: Planet Horizon Curve (Large, dark, partly cropped planet curve behind footer) -->
+    <!-- Layer 5: Planet Horizon Curve Behind Footer -->
     <div class="space-planet-layer" aria-hidden="true">
       <div class="space-planet-horizon"></div>
     </div>
 
-    <!-- Layer 6: Film-Grain Noise Texture Overlay (SVG feTurbulence) -->
+    <!-- Layer 6 & 7: Subtle Film Grain, Vignette & Cosmic Grid -->
     <div class="noise-overlay" aria-hidden="true"></div>
-
-    <!-- Layer 7: Vignette Overlay (Soft dark radial gradient for readability & contrast > 4.5:1) -->
     <div class="space-vignette" aria-hidden="true"></div>
-
-    <!-- Faint Dot-Grid Background Overlay -->
     <div class="grid-overlay" aria-hidden="true"></div>
 
     <!-- Accessible Skip Link -->
     <a href="#main" class="skip-link">Skip to main content</a>
 
-    <!-- Sticky Glass Navbar -->
+    <!-- Sticky Navigation Bar -->
     <header class="site-header" id="navbar">
       <div class="nav-container">
         <a href="#hero" class="brand-logo" aria-label="Srujan Gandla - Home">
-          <span class="logo-mark">~</span>
+          <span class="logo-mark">SG</span>
           <span class="logo-text">Srujan Gandla</span>
         </a>
 
@@ -171,7 +167,6 @@
         <div class="hero-container">
           <div class="hero-layout">
             <div class="hero-content">
-              <!-- 1. Education & Role Kickers (Entrance Stagger 1) -->
               <div class="hero-kickers hero-stagger-1">
                 <span class="hero-badge">
                   <svg
@@ -187,7 +182,7 @@
                     <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
                     <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
                   </svg>
-                  B.E. AI &amp; Data Science, CBIT, Hyderabad
+                  B.E. AI &amp; Data Science · CBIT, Hyderabad
                 </span>
                 <span class="status-pill">
                   <span class="status-pulse" aria-hidden="true"></span>
@@ -195,18 +190,16 @@
                 </span>
               </div>
 
-              <!-- 2. Main Heading (Entrance Stagger 2) -->
               <h1 class="hero-title hero-stagger-2">
-                I build AI systems that turn raw data into decisions.
+                I build AI systems that
+                <span class="hero-title-accent">turn raw data into decisions.</span>
               </h1>
 
-              <!-- 3. Subtitle (Entrance Stagger 3) -->
               <p class="hero-subtitle hero-stagger-3">
                 I build with Python, SQL and deep learning, and judge my models on data they've
                 never seen. I'd rather ship a simple model I can explain than a complex one I can't.
               </p>
 
-              <!-- 4. Action Buttons (Entrance Stagger 4) -->
               <div class="hero-actions hero-stagger-4">
                 <a href="#projects" class="btn btn-primary btn-view-projects" id="heroViewProjects">
                   <span>View projects</span>
@@ -227,7 +220,7 @@
 
                 <a
                   href="/assets/resume.pdf"
-                  class="btn btn-glass"
+                  class="btn btn-secondary"
                   id="heroDownloadResume"
                   download="Srujan_Resume.pdf"
                   target="_blank"
@@ -249,17 +242,18 @@
                   </svg>
                   <span>Download resume</span>
                 </a>
+              </div>
 
+              <div class="hero-social-row hero-stagger-5">
                 <a
                   href="https://github.com/srujangandla"
-                  class="btn btn-glass"
+                  class="hero-social-link"
                   id="heroGithubLink"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub Profile (opens in new tab)"
                 >
                   <svg
-                    class="btn-icon"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -274,137 +268,69 @@
                   </svg>
                   <span>GitHub</span>
                 </a>
+
+                <a
+                  href="https://www.linkedin.com/in/srujangandla2504/"
+                  class="hero-social-link"
+                  id="heroLinkedinLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn Profile (opens in new tab)"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                    ></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
               </div>
 
-              <!-- 5. Stat Strip of 4 Compact Glass Cards (Entrance Stagger 5) -->
-              <div class="hero-stat-strip hero-stagger-5" aria-label="Key Highlights and Metrics">
-                <div class="glass-card stat-card">
-                  <span class="stat-number">32,000</span>
-                  <span class="stat-label">KPI trace windows analysed</span>
+              <div class="hero-roles-line hero-stagger-5" aria-label="Target Career Roles">
+                <span class="role-chip-primary">ML Engineer</span>
+                <span class="role-chip-primary">AI Engineer</span>
+                <span>Also open to:</span>
+                <span class="role-chip-secondary">Data Scientist</span> &middot;
+                <span class="role-chip-secondary">Data Analyst</span>
+              </div>
+            </div>
+
+            <!-- Right Column: Selected Engineering Metrics -->
+            <aside class="hero-metrics-panel hero-stagger-4" aria-label="Selected System Metrics">
+              <div class="metrics-panel-header">
+                <span class="metrics-panel-title">System Benchmarks</span>
+                <span class="metrics-panel-badge">Leakage-Free Splits</span>
+              </div>
+
+              <div class="hero-stat-strip">
+                <div class="stat-card">
+                  <span class="stat-number stat-number--accent">32,000</span>
+                  <span class="stat-label">Telecom KPI trace windows analysed</span>
                 </div>
-                <div class="glass-card stat-card">
+                <div class="stat-card">
                   <span class="stat-number">8,970</span>
                   <span class="stat-label">District outbreak reports modelled</span>
                 </div>
-                <div class="glass-card stat-card">
+                <div class="stat-card">
+                  <span class="stat-number stat-number--accent">91.09%</span>
+                  <span class="stat-label">PAMAP2 subject-holdout accuracy</span>
+                </div>
+                <div class="stat-card">
                   <span class="stat-number">4</span>
-                  <span class="stat-label">Projects built &amp; documented</span>
-                </div>
-                <div class="glass-card stat-card">
-                  <span class="stat-number">CBIT</span>
-                  <span class="stat-label">B.E. AI &amp; Data Science</span>
+                  <span class="stat-label">Production &amp; research systems built</span>
                 </div>
               </div>
-              <!-- 6. Target Roles (Entrance Stagger 6) -->
-              <div class="target-roles-wrapper hero-stagger-6" aria-label="Target Career Roles">
-                <div class="lead-roles">
-                  <span class="lead-role-pill">ML Engineer</span>
-                  <span class="lead-role-pill">AI Engineer</span>
-                </div>
-                <p class="roles-secondary">
-                  Also open to: <span class="secondary-role-name">Data Scientist</span>,
-                  <span class="secondary-role-name">Data Analyst</span>
-                </p>
-              </div>
-            </div>
-
-            <!-- Hero Right Side: Ringed Planet & Orbiting Moon -->
-            <div class="hero-card-side">
-              <!-- Space Scene: Faint Galaxy & Ringed Planet with Moon -->
-              <div class="hero-space-scene" aria-hidden="true">
-                <!-- Faint Distant Galaxy -->
-                <div class="space-galaxy"></div>
-
-                <!-- Ringed Planet System (Rotates/Floats slowly) -->
-                <div class="ringed-planet-system">
-                  <!-- Back half of tilted ring (passes behind sphere) -->
-                  <svg
-                    class="planet-ring planet-ring-back"
-                    viewBox="0 0 340 140"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <defs>
-                      <linearGradient id="ringGradBack" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="rgba(255, 255, 255, 0.28)" />
-                        <stop offset="40%" stop-color="rgba(180, 180, 195, 0.16)" />
-                        <stop offset="75%" stop-color="rgba(90, 90, 105, 0.08)" />
-                        <stop offset="100%" stop-color="rgba(255, 255, 255, 0.02)" />
-                      </linearGradient>
-                      <clipPath id="ringBackClip">
-                        <rect x="0" y="0" width="340" height="70" />
-                      </clipPath>
-                    </defs>
-                    <ellipse
-                      cx="170"
-                      cy="70"
-                      rx="150"
-                      ry="44"
-                      stroke="url(#ringGradBack)"
-                      stroke-width="7"
-                      clip-path="url(#ringBackClip)"
-                      opacity="0.7"
-                    />
-                    <ellipse
-                      cx="170"
-                      cy="70"
-                      rx="134"
-                      ry="38"
-                      stroke="rgba(255, 255, 255, 0.14)"
-                      stroke-width="2"
-                      clip-path="url(#ringBackClip)"
-                    />
-                  </svg>
-
-                  <!-- Dark Grey Planet Sphere with Rim Light -->
-                  <div class="planet-sphere"></div>
-
-                  <!-- Front half of tilted ring (passes in front of sphere) -->
-                  <svg
-                    class="planet-ring planet-ring-front"
-                    viewBox="0 0 340 140"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <defs>
-                      <linearGradient id="ringGradFront" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="rgba(255, 255, 255, 0.50)" />
-                        <stop offset="35%" stop-color="rgba(200, 200, 215, 0.28)" />
-                        <stop offset="65%" stop-color="rgba(120, 120, 135, 0.14)" />
-                        <stop offset="100%" stop-color="rgba(255, 255, 255, 0.05)" />
-                      </linearGradient>
-                      <clipPath id="ringFrontClip">
-                        <rect x="0" y="70" width="340" height="70" />
-                      </clipPath>
-                    </defs>
-                    <ellipse
-                      cx="170"
-                      cy="70"
-                      rx="150"
-                      ry="44"
-                      stroke="url(#ringGradFront)"
-                      stroke-width="7"
-                      clip-path="url(#ringFrontClip)"
-                      opacity="0.85"
-                    />
-                    <ellipse
-                      cx="170"
-                      cy="70"
-                      rx="134"
-                      ry="38"
-                      stroke="rgba(255, 255, 255, 0.25)"
-                      stroke-width="2"
-                      clip-path="url(#ringFrontClip)"
-                    />
-                  </svg>
-
-                  <!-- Small Moon Orbiting on Elliptical Path (transform only, 40s) -->
-                  <div class="planet-moon-track" aria-hidden="true">
-                    <div class="planet-moon"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
@@ -414,16 +340,121 @@
         <div class="section-header fade-element">
           <span class="section-kicker">01 / About</span>
           <h2 class="section-title">About</h2>
-          <p class="section-desc">Background, engineering philosophy, and focus.</p>
+          <p class="section-desc">Background, engineering perspective, and how I approach data.</p>
         </div>
 
-        <div class="about-card glass-card fade-element">
-          <p class="about-lead">
-            Hi, I’m Srujan, a student from Hyderabad studying AI &amp; Data Science at CBIT. I enjoy
-            figuring out why a number looks the way it does, and I’m happiest when a messy dataset
-            finally starts making sense. I’m looking for an ML or AI role, and I’m ready to learn on
-            the job.
-          </p>
+        <div class="about-editorial-grid">
+          <div class="about-story-card surface-card fade-element">
+            <p class="about-lead">
+              Hi, I’m Srujan, a student from Hyderabad studying AI &amp; Data Science at CBIT. I
+              enjoy figuring out why a number looks the way it does, and I’m happiest when a messy
+              dataset finally starts making sense. I’m looking for an ML or AI role, and I’m ready
+              to learn on the job.
+            </p>
+
+            <div class="about-meta-grid">
+              <div class="about-meta-item">
+                <span class="about-meta-label">Education</span>
+                <span class="about-meta-value">B.E. AI &amp; Data Science, CBIT</span>
+              </div>
+              <div class="about-meta-item">
+                <span class="about-meta-label">Location</span>
+                <span class="about-meta-value">Hyderabad, India</span>
+              </div>
+              <div class="about-meta-item">
+                <span class="about-meta-label">Focus</span>
+                <span class="about-meta-value">ML Engineering &amp; Applied AI</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-visual-card surface-card fade-element" aria-hidden="true">
+            <div class="about-visual-caption">
+              <span>ML ENGINEERING WORKFLOW</span>
+              <span>END-TO-END</span>
+            </div>
+
+            <svg
+              class="pipeline-diagram-svg"
+              viewBox="0 0 420 230"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect x="1" y="1" width="418" height="228" rx="10" fill="#080B14" stroke="#1E293B" />
+              <path
+                d="M72 64 H158 M262 64 H348 M210 92 V132 M105 162 H315"
+                stroke="#334155"
+                stroke-width="1.5"
+                stroke-dasharray="4 4"
+              />
+              <path d="M158 64 H172" stroke="#3B82F6" stroke-width="2" />
+              <path d="M262 64 H276" stroke="#8B5CF6" stroke-width="2" />
+
+              <rect x="18" y="36" width="108" height="56" rx="8" fill="#0F131B" stroke="#334155" />
+              <circle cx="34" cy="54" r="4" fill="#60A5FA" />
+              <text
+                x="44"
+                y="58"
+                fill="#F8FAFC"
+                font-family="monospace"
+                font-size="11"
+                font-weight="600"
+              >
+                01. INGEST
+              </text>
+              <text x="30" y="76" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                Clean &amp; Align
+              </text>
+
+              <rect x="156" y="36" width="108" height="56" rx="8" fill="#0F131B" stroke="#3B82F6" />
+              <circle cx="172" cy="54" r="4" fill="#3B82F6" />
+              <text
+                x="182"
+                y="58"
+                fill="#F8FAFC"
+                font-family="monospace"
+                font-size="11"
+                font-weight="600"
+              >
+                02. SPLIT
+              </text>
+              <text x="168" y="76" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                Leakage-Free CV
+              </text>
+
+              <rect x="294" y="36" width="108" height="56" rx="8" fill="#0F131B" stroke="#8B5CF6" />
+              <circle cx="310" cy="54" r="4" fill="#A78BFA" />
+              <text
+                x="320"
+                y="58"
+                fill="#F8FAFC"
+                font-family="monospace"
+                font-size="11"
+                font-weight="600"
+              >
+                03. MODEL
+              </text>
+              <text x="306" y="76" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                Trees &amp; 1D-CNN
+              </text>
+
+              <rect x="62" y="134" width="296" height="66" rx="8" fill="#111622" stroke="#334155" />
+              <circle cx="80" cy="155" r="4" fill="#60A5FA" />
+              <text
+                x="92"
+                y="159"
+                fill="#F8FAFC"
+                font-family="monospace"
+                font-size="11"
+                font-weight="600"
+              >
+                04. UNSEEN EVALUATION &amp; EXPLAINABILITY
+              </text>
+              <text x="80" y="180" fill="#CBD5E1" font-family="sans-serif" font-size="10.5">
+                SHAP Attribution · Subject Holdout · Latency Benchmarking
+              </text>
+            </svg>
+          </div>
         </div>
       </section>
 
@@ -433,14 +464,14 @@
           <span class="section-kicker">02 / Skills</span>
           <h2 class="section-title">Skills</h2>
           <p class="section-desc">
-            Foundational programming, machine learning tooling, and high-performance analytical
+            Core machine learning frameworks, analytical tooling, languages, and production data
             stacks.
           </p>
         </div>
 
         <div class="skills-grid">
           <!-- 1. ML & Deep Learning -->
-          <div class="glass-card skill-panel fade-element" id="skills-ml-dl">
+          <div class="surface-card skill-panel fade-element" id="skills-ml-dl">
             <div class="panel-header">
               <div class="panel-icon-wrap" aria-hidden="true">
                 <svg
@@ -451,33 +482,36 @@
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <circle cx="12" cy="12" r="3"></circle>
-                  <path
-                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
-                  ></path>
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"></path>
                 </svg>
               </div>
-              <div>
-                <h3 class="panel-title">ML &amp; Deep Learning</h3>
-                <span class="panel-badge">Core Specialization</span>
-              </div>
+              <h3 class="panel-title">ML &amp; Deep Learning</h3>
             </div>
             <p class="panel-subtext">
-              Predictive modeling, deep architectures, explainability, and validation cascades.
+              Supervised classification, gradient boosting, neural time-series models, and SHAP
+              explainability.
             </p>
-            <div class="pills-cloud" aria-label="Machine Learning and Deep Learning Libraries">
-              <span class="skill-pill">scikit-learn</span>
-              <span class="skill-pill">XGBoost</span>
-              <span class="skill-pill">SHAP</span>
-              <span class="skill-pill">TensorFlow</span>
+            <div class="pills-cloud" aria-label="ML and Deep Learning Libraries">
+              <span class="skill-pill skill-pill--core">
+                <span class="skill-pill-dot" aria-hidden="true"></span>scikit-learn
+              </span>
+              <span class="skill-pill skill-pill--core">
+                <span class="skill-pill-dot" aria-hidden="true"></span>XGBoost
+              </span>
+              <span class="skill-pill skill-pill--core">
+                <span class="skill-pill-dot" aria-hidden="true"></span>TensorFlow
+              </span>
               <span class="skill-pill">Keras</span>
+              <span class="skill-pill">SHAP</span>
             </div>
           </div>
 
           <!-- 2. Data & BI -->
-          <div class="glass-card skill-panel fade-element" id="skills-data-bi">
+          <div class="surface-card skill-panel fade-element" id="skills-data-bi">
             <div class="panel-header">
-              <div class="panel-icon-wrap" aria-hidden="true">
+              <div class="panel-icon-wrap panel-icon-wrap--violet" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -491,18 +525,19 @@
                   <line x1="6" y1="20" x2="6" y2="14"></line>
                 </svg>
               </div>
-              <div>
-                <h3 class="panel-title">Data &amp; BI</h3>
-                <span class="panel-badge">Analytics</span>
-              </div>
+              <h3 class="panel-title">Data &amp; BI</h3>
             </div>
             <p class="panel-subtext">
-              Data cleaning, feature transformation, statistical exploration, and visual
-              storytelling.
+              Data cleaning, vectorized feature engineering, exploratory analysis, and dashboard
+              reporting.
             </p>
-            <div class="pills-cloud" aria-label="Data Science and Business Intelligence Tools">
-              <span class="skill-pill">Pandas</span>
-              <span class="skill-pill">NumPy</span>
+            <div class="pills-cloud" aria-label="Data Science and BI Tools">
+              <span class="skill-pill skill-pill--core">
+                <span class="skill-pill-dot" aria-hidden="true"></span>Pandas
+              </span>
+              <span class="skill-pill skill-pill--core">
+                <span class="skill-pill-dot" aria-hidden="true"></span>NumPy
+              </span>
               <span class="skill-pill">Power BI</span>
               <span class="skill-pill">Tableau</span>
               <span class="skill-pill">Matplotlib</span>
@@ -510,8 +545,8 @@
             </div>
           </div>
 
-          <!-- 3. Languages -->
-          <div class="glass-card skill-panel fade-element" id="skills-languages">
+          <!-- 3. Programming Languages -->
+          <div class="surface-card skill-panel fade-element" id="skills-languages">
             <div class="panel-header">
               <div class="panel-icon-wrap" aria-hidden="true">
                 <svg
@@ -526,14 +561,18 @@
                   <polyline points="8 6 2 12 8 18"></polyline>
                 </svg>
               </div>
-              <h3 class="panel-title">Languages</h3>
+              <h3 class="panel-title">Programming Languages</h3>
             </div>
             <p class="panel-subtext">
-              Programming syntax, mathematical computing, and data querying.
+              Statistical computing, query authoring, and backend/frontend development.
             </p>
             <div class="pills-cloud" aria-label="Programming Languages">
-              <span class="skill-pill">Python</span>
-              <span class="skill-pill">SQL</span>
+              <span class="skill-pill skill-pill--core">
+                <span class="skill-pill-dot" aria-hidden="true"></span>Python
+              </span>
+              <span class="skill-pill skill-pill--core">
+                <span class="skill-pill-dot" aria-hidden="true"></span>SQL
+              </span>
               <span class="skill-pill">R</span>
               <span class="skill-pill">C++</span>
               <span class="skill-pill">JavaScript</span>
@@ -541,9 +580,9 @@
           </div>
 
           <!-- 4. Databases & Web -->
-          <div class="glass-card skill-panel fade-element" id="skills-databases-web">
+          <div class="surface-card skill-panel fade-element" id="skills-databases-web">
             <div class="panel-header">
-              <div class="panel-icon-wrap" aria-hidden="true">
+              <div class="panel-icon-wrap panel-icon-wrap--violet" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -560,20 +599,24 @@
               <h3 class="panel-title">Databases &amp; Web</h3>
             </div>
             <p class="panel-subtext">
-              Relational and document storage, frontend interfaces, and interactive dashboards.
+              Relational and NoSQL storage, web APIs, and interactive ML dashboards.
             </p>
             <div class="pills-cloud" aria-label="Databases and Web Technologies">
-              <span class="skill-pill">PostgreSQL</span>
+              <span class="skill-pill skill-pill--core">
+                <span class="skill-pill-dot" aria-hidden="true"></span>PostgreSQL
+              </span>
+              <span class="skill-pill skill-pill--core">
+                <span class="skill-pill-dot" aria-hidden="true"></span>Streamlit
+              </span>
               <span class="skill-pill">MySQL</span>
               <span class="skill-pill">MongoDB</span>
               <span class="skill-pill">React</span>
               <span class="skill-pill">Node.js</span>
-              <span class="skill-pill">Streamlit</span>
             </div>
           </div>
 
           <!-- 5. Tools -->
-          <div class="glass-card skill-panel fade-element" id="skills-tools">
+          <div class="surface-card skill-panel fade-element" id="skills-tools">
             <div class="panel-header">
               <div class="panel-icon-wrap" aria-hidden="true">
                 <svg
@@ -592,10 +635,12 @@
               <h3 class="panel-title">Tools</h3>
             </div>
             <p class="panel-subtext">
-              Version control, collaborative workflows, and exploratory environments.
+              Version control, reproducible notebooks, and collaborative engineering workflows.
             </p>
             <div class="pills-cloud" aria-label="Developer and Data Science Tools">
-              <span class="skill-pill">Git</span>
+              <span class="skill-pill skill-pill--core">
+                <span class="skill-pill-dot" aria-hidden="true"></span>Git
+              </span>
               <span class="skill-pill">GitHub</span>
               <span class="skill-pill">Jupyter</span>
             </div>
@@ -607,24 +652,21 @@
       <section id="projects" class="section-container">
         <div class="section-header fade-element">
           <span class="section-kicker">03 / Projects</span>
-          <h2 class="section-title">Projects</h2>
+          <h2 class="section-title">Selected Engineering Work</h2>
           <p class="section-desc">
-            Practical systems engineered for machine learning, analytical querying, and data
-            intelligence.
+            Production-minded machine learning pipelines, deep neural architectures, and full-stack
+            systems tested on unseen data.
           </p>
         </div>
 
         <div class="projects-grid">
           <!-- Project 1: Network Service Availability Prediction -->
-          <article
-            class="project-card glass reveal glass-card fade-element"
-            id="project-network-telemetry"
-          >
+          <article class="project-card surface-card fade-element" id="project-network-telemetry">
             <div class="project-preview">
               <picture>
                 <source srcset="/assets/network-features.webp" type="image/webp" />
                 <img
-                  class="project-preview-img pos-center"
+                  class="project-preview-img"
                   src="/assets/network-features.png"
                   alt="Top 15 Random Forest Feature Importances for Network Service Availability Prediction"
                   width="790"
@@ -634,8 +676,23 @@
                 />
               </picture>
             </div>
-            <span class="project-label">Telecom ML &amp; Telemetry</span>
+
+            <div class="project-top-row">
+              <span class="project-label">Telecom ML &amp; Telemetry</span>
+            </div>
             <h3>Network Service Availability Prediction</h3>
+
+            <div class="project-kpi-strip" aria-label="Key evaluation metrics">
+              <div class="project-kpi-item">
+                <span class="project-kpi-value">0.9577</span>
+                <span class="project-kpi-label">F1 Score</span>
+              </div>
+              <div class="project-kpi-item">
+                <span class="project-kpi-value">0.9189</span>
+                <span class="project-kpi-label">Recall (32,000 windows)</span>
+              </div>
+            </div>
+
             <div class="project-details">
               <p class="project-psi">
                 <strong>Problem:</strong> Telecom networks produce huge KPI streams, and service
@@ -646,9 +703,10 @@
                 UL_SNR, UL_BLER) fed into a class-weighted Random Forest with leakage safeguards.
               </p>
               <p class="project-psi project-impact">
-                <strong>Impact:</strong> F1 0.9577 and Recall 0.9189 on 32,000 trace windows.
+                <strong>Impact:</strong> F1 0.9577 and Recall 0.9189 across 32,000 trace windows.
               </p>
             </div>
+
             <ul class="stack-pills">
               <li>Python</li>
               <li>scikit-learn</li>
@@ -657,27 +715,46 @@
               <li>Matplotlib</li>
               <li>Seaborn</li>
             </ul>
+
             <div class="project-links">
               <a
                 href="https://github.com/srujangandla/network-service-availability-prediction"
+                class="project-link-btn"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="View Network Service Availability Prediction repository on GitHub (opens in new tab)"
-                >Repo</a
               >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                  ></path>
+                </svg>
+                <span>GitHub</span>
+              </a>
+              <button
+                type="button"
+                class="project-detail-trigger"
+                data-project-detail="network-telemetry"
+              >
+                <span>Architecture &amp; Notes</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
           </article>
 
           <!-- Project 2: Disease Outbreak Prediction & Surge Analysis -->
-          <article
-            class="project-card glass reveal glass-card fade-element"
-            id="project-disease-outbreak"
-          >
+          <article class="project-card surface-card fade-element" id="project-disease-outbreak">
             <div class="project-preview">
               <picture>
                 <source srcset="/assets/disease-heatmap.webp" type="image/webp" />
                 <img
-                  class="project-preview-img pos-center"
+                  class="project-preview-img"
                   src="/assets/disease-heatmap.png"
                   alt="Correlation matrix of disease case predictors with climate telemetry"
                   width="1200"
@@ -687,8 +764,23 @@
                 />
               </picture>
             </div>
-            <span class="project-label">Epidemiological ML</span>
+
+            <div class="project-top-row">
+              <span class="project-label project-label--violet">Epidemiological ML</span>
+            </div>
             <h3>Disease Outbreak Prediction &amp; Surge Analysis</h3>
+
+            <div class="project-kpi-strip" aria-label="Key evaluation metrics">
+              <div class="project-kpi-item">
+                <span class="project-kpi-value">0.95 RMSE</span>
+                <span class="project-kpi-label">R&sup2; 0.18 vs 0.00 baseline</span>
+              </div>
+              <div class="project-kpi-item">
+                <span class="project-kpi-value">0.44 PR-AUC</span>
+                <span class="project-kpi-label">Surge classifier vs 0.22 baseline</span>
+              </div>
+            </div>
+
             <div class="project-details">
               <p class="project-psi">
                 <strong>Problem:</strong> Case surges across Indian districts are hard to
@@ -700,10 +792,11 @@
                 surge classifier on climate data.
               </p>
               <p class="project-psi project-impact">
-                <strong>Impact:</strong> RMSE 0.95 (R² 0.18 vs 0.00 baseline); surge PR-AUC 0.44 vs
-                0.22 baseline.
+                <strong>Impact:</strong> RMSE 0.95 (R&sup2; 0.18 vs 0.00 baseline); surge PR-AUC
+                0.44 vs 0.22 baseline across 8,970 district reports.
               </p>
             </div>
+
             <ul class="stack-pills">
               <li>R</li>
               <li>Random Forest</li>
@@ -712,42 +805,251 @@
               <li>Caret</li>
               <li>ggplot2</li>
             </ul>
+
             <div class="project-links">
               <a
                 href="https://github.com/srujangandla/Disease-Outbreak-Prediction-and-Surge-Analysis"
+                class="project-link-btn"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="View Disease Outbreak Prediction and Surge Analysis repository on GitHub (opens in new tab)"
-                >Repo</a
               >
-            </div>
-          </article>
-
-          <!-- Project 3: Real-Time Human Activity Recognition & Anomaly Detection -->
-          <article
-            class="project-card glass reveal glass-card fade-element"
-            id="project-har-anomaly"
-          >
-            <div class="project-preview-placeholder">
-              <div class="preview-placeholder-inner">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                  ></path>
                 </svg>
-                <span>1D-CNN + Conv-Autoencoder Streamlit Dashboard</span>
-              </div>
+                <span>GitHub</span>
+              </a>
+              <button
+                type="button"
+                class="project-detail-trigger"
+                data-project-detail="disease-outbreak"
+              >
+                <span>Architecture &amp; Notes</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
-            <div class="project-header-badges">
+          </article>
+
+          <!-- Project 3: Real-Time Human Activity Recognition & Anomaly Detection -->
+          <article class="project-card surface-card fade-element" id="project-har-anomaly">
+            <div class="project-preview">
+              <svg
+                class="project-preview-svg"
+                viewBox="0 0 640 360"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Decoupled 1D-CNN and Convolutional Autoencoder architecture diagram for PAMAP2 and SisFall wearable sensors"
+              >
+                <rect width="640" height="360" fill="#080B14" />
+                <path
+                  d="M0 72 H640 M0 144 H640 M0 216 H640 M0 288 H640 M128 0 V360 M256 0 V360 M384 0 V360 M512 0 V360"
+                  stroke="#1E293B"
+                  stroke-opacity="0.45"
+                />
+                <!-- Top Branch: PAMAP2 -->
+                <rect
+                  x="36"
+                  y="42"
+                  width="160"
+                  height="112"
+                  rx="8"
+                  fill="#0F131B"
+                  stroke="#334155"
+                />
+                <text
+                  x="52"
+                  y="68"
+                  fill="#60A5FA"
+                  font-family="monospace"
+                  font-size="11"
+                  font-weight="700"
+                >
+                  PAMAP2 (100 Hz)
+                </text>
+                <text x="52" y="88" fill="#CBD5E1" font-family="sans-serif" font-size="11">
+                  3 IMUs (Chest/Wrist/Ankle)
+                </text>
+                <polyline
+                  points="52,126 70,118 88,132 106,110 124,128 142,115 160,126 178,120"
+                  stroke="#3B82F6"
+                  stroke-width="2"
+                />
+
+                <path d="M196 98 H246" stroke="#3B82F6" stroke-width="2" />
+                <rect
+                  x="246"
+                  y="42"
+                  width="174"
+                  height="112"
+                  rx="8"
+                  fill="#111622"
+                  stroke="#3B82F6"
+                />
+                <text
+                  x="262"
+                  y="68"
+                  fill="#F8FAFC"
+                  font-family="monospace"
+                  font-size="12"
+                  font-weight="700"
+                >
+                  1D-CNN (12 Classes)
+                </text>
+                <text x="262" y="92" fill="#94A3B8" font-family="sans-serif" font-size="11">
+                  Subject 107 Holdout
+                </text>
+                <text
+                  x="262"
+                  y="124"
+                  fill="#60A5FA"
+                  font-family="monospace"
+                  font-size="14"
+                  font-weight="700"
+                >
+                  91.09% Acc · 1.72 ms
+                </text>
+
+                <path d="M420 98 H460" stroke="#3B82F6" stroke-width="2" />
+                <rect
+                  x="460"
+                  y="54"
+                  width="144"
+                  height="88"
+                  rx="8"
+                  fill="#0F131B"
+                  stroke="#334155"
+                />
+                <text
+                  x="476"
+                  y="86"
+                  fill="#F8FAFC"
+                  font-family="monospace"
+                  font-size="11"
+                  font-weight="700"
+                >
+                  ACTIVITY METER
+                </text>
+                <text x="476" y="108" fill="#60A5FA" font-family="monospace" font-size="11">
+                  Weighted F1: 91.23%
+                </text>
+
+                <!-- Bottom Branch: SisFall -->
+                <rect
+                  x="36"
+                  y="196"
+                  width="160"
+                  height="116"
+                  rx="8"
+                  fill="#0F131B"
+                  stroke="#334155"
+                />
+                <text
+                  x="52"
+                  y="222"
+                  fill="#A78BFA"
+                  font-family="monospace"
+                  font-size="11"
+                  font-weight="700"
+                >
+                  SisFall (200 Hz)
+                </text>
+                <text x="52" y="242" fill="#CBD5E1" font-family="sans-serif" font-size="11">
+                  Waist Accel + Gyroscope
+                </text>
+                <polyline
+                  points="52,282 88,282 104,254 114,294 128,278 178,282"
+                  stroke="#8B5CF6"
+                  stroke-width="2"
+                />
+
+                <path d="M196 254 H246" stroke="#8B5CF6" stroke-width="2" />
+                <rect
+                  x="246"
+                  y="196"
+                  width="174"
+                  height="116"
+                  rx="8"
+                  fill="#111622"
+                  stroke="#8B5CF6"
+                />
+                <text
+                  x="262"
+                  y="222"
+                  fill="#F8FAFC"
+                  font-family="monospace"
+                  font-size="11"
+                  font-weight="700"
+                >
+                  CNN + Conv-Autoencoder
+                </text>
+                <text x="262" y="244" fill="#94A3B8" font-family="sans-serif" font-size="11">
+                  Score Fusion (w=0.85, tau=0.59)
+                </text>
+                <text
+                  x="262"
+                  y="278"
+                  fill="#A78BFA"
+                  font-family="monospace"
+                  font-size="13.5"
+                  font-weight="700"
+                >
+                  0.8723 ROC-AUC
+                </text>
+
+                <path d="M420 254 H460" stroke="#8B5CF6" stroke-width="2" />
+                <rect
+                  x="460"
+                  y="208"
+                  width="144"
+                  height="92"
+                  rx="8"
+                  fill="#0F131B"
+                  stroke="#334155"
+                />
+                <text
+                  x="476"
+                  y="240"
+                  fill="#F8FAFC"
+                  font-family="monospace"
+                  font-size="11"
+                  font-weight="700"
+                >
+                  ANOMALY ALERT
+                </text>
+                <text x="476" y="264" fill="#CBD5E1" font-family="monospace" font-size="11">
+                  91.10% Test Acc
+                </text>
+                <text x="476" y="282" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  &gt;60% fewer false alarms
+                </text>
+              </svg>
+            </div>
+
+            <div class="project-top-row">
               <span class="project-label">Deep Learning &amp; Wearables</span>
             </div>
             <h3>Real-Time Human Activity Recognition &amp; Anomaly Detection</h3>
+
+            <div class="project-kpi-strip" aria-label="Key evaluation metrics">
+              <div class="project-kpi-item">
+                <span class="project-kpi-value">91.09% Acc</span>
+                <span class="project-kpi-label">PAMAP2 (1.72 ms/window)</span>
+              </div>
+              <div class="project-kpi-item">
+                <span class="project-kpi-value">0.8723 AUC</span>
+                <span class="project-kpi-label">SisFall (&gt;60% fewer false alarms)</span>
+              </div>
+            </div>
+
             <div class="project-details">
               <p class="project-psi">
                 <strong>Problem:</strong> Cross-dataset distribution shift and data leakage in
@@ -765,6 +1067,7 @@
                 alarms by over 60%.
               </p>
             </div>
+
             <ul class="stack-pills">
               <li>Python</li>
               <li>TensorFlow</li>
@@ -774,44 +1077,212 @@
               <li>Pandas</li>
               <li>Streamlit</li>
             </ul>
+
             <div class="project-links">
               <a
                 href="https://github.com/srujangandla/human_activity_recognition"
+                class="project-link-btn"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="View Real-Time Human Activity Recognition repository on GitHub (opens in new tab)"
-                >Repo</a
               >
-              <a
-                href="https://srujangandla-human-activity-recognition-appdashboard-svhvin.streamlit.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open Real-Time Human Activity Recognition live Streamlit demo (opens in new tab)"
-                >Live Demo</a
-              >
-            </div>
-          </article>
-
-          <!-- Project 4: BunkRide -->
-          <article class="project-card glass reveal glass-card fade-element" id="project-bunkride">
-            <div class="project-preview-placeholder">
-              <div class="preview-placeholder-inner">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                  ></path>
                 </svg>
-                <span>Full-Stack Ride Booking Platform</span>
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://srujangandla-human-activity-recognition-appdashboard-svhvin.streamlit.app"
+                class="project-link-btn project-link-btn--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Real-Time Human Activity Recognition live Streamlit demo (opens in new tab)"
+              >
+                <span>Live Demo</span>
+              </a>
+              <button
+                type="button"
+                class="project-detail-trigger"
+                data-project-detail="har-anomaly"
+              >
+                <span>Architecture &amp; Notes</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 4: BunkRide -->
+          <article class="project-card surface-card fade-element" id="project-bunkride">
+            <div class="project-preview">
+              <svg
+                class="project-preview-svg"
+                viewBox="0 0 640 360"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="BunkRide real-time MERN and Socket.IO architecture diagram with Rider, Driver, JWT auth, and Google Maps routing"
+              >
+                <rect width="640" height="360" fill="#080B14" />
+                <path
+                  d="M0 72 H640 M0 144 H640 M0 216 H640 M0 288 H640 M128 0 V360 M256 0 V360 M384 0 V360 M512 0 V360"
+                  stroke="#1E293B"
+                  stroke-opacity="0.45"
+                />
+                <rect
+                  x="44"
+                  y="56"
+                  width="148"
+                  height="84"
+                  rx="8"
+                  fill="#0F131B"
+                  stroke="#3B82F6"
+                />
+                <text
+                  x="62"
+                  y="86"
+                  fill="#60A5FA"
+                  font-family="monospace"
+                  font-size="11.5"
+                  font-weight="700"
+                >
+                  RIDER CLIENT
+                </text>
+                <text x="62" y="108" fill="#CBD5E1" font-family="sans-serif" font-size="11">
+                  React + JWT Session
+                </text>
+                <text x="62" y="124" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  Booking &amp; Cancel Flow
+                </text>
+
+                <rect
+                  x="44"
+                  y="214"
+                  width="148"
+                  height="84"
+                  rx="8"
+                  fill="#0F131B"
+                  stroke="#8B5CF6"
+                />
+                <text
+                  x="62"
+                  y="244"
+                  fill="#A78BFA"
+                  font-family="monospace"
+                  font-size="11.5"
+                  font-weight="700"
+                >
+                  DRIVER CLIENT
+                </text>
+                <text x="62" y="266" fill="#CBD5E1" font-family="sans-serif" font-size="11">
+                  Live GPS Stream
+                </text>
+                <text x="62" y="282" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  Role-Based Dispatch
+                </text>
+
+                <path d="M192 98 L256 154 M192 256 L256 200" stroke="#60A5FA" stroke-width="2" />
+                <rect
+                  x="256"
+                  y="112"
+                  width="168"
+                  height="136"
+                  rx="10"
+                  fill="#111622"
+                  stroke="#3B82F6"
+                />
+                <text
+                  x="274"
+                  y="144"
+                  fill="#F8FAFC"
+                  font-family="monospace"
+                  font-size="12"
+                  font-weight="700"
+                >
+                  NODE + EXPRESS
+                </text>
+                <text x="274" y="168" fill="#60A5FA" font-family="monospace" font-size="11">
+                  Socket.IO Bi-Directional
+                </text>
+                <text x="274" y="192" fill="#94A3B8" font-family="sans-serif" font-size="10.5">
+                  JWT Auth Middleware
+                </text>
+                <text x="274" y="214" fill="#94A3B8" font-family="sans-serif" font-size="10.5">
+                  Ride State Machine
+                </text>
+
+                <path d="M424 150 L470 112 M424 206 L470 244" stroke="#8B5CF6" stroke-width="2" />
+                <rect
+                  x="470"
+                  y="68"
+                  width="132"
+                  height="82"
+                  rx="8"
+                  fill="#0F131B"
+                  stroke="#334155"
+                />
+                <text
+                  x="486"
+                  y="98"
+                  fill="#60A5FA"
+                  font-family="monospace"
+                  font-size="11"
+                  font-weight="700"
+                >
+                  GOOGLE MAPS
+                </text>
+                <text x="486" y="118" fill="#CBD5E1" font-family="sans-serif" font-size="10.5">
+                  Live Route &amp; ETA
+                </text>
+
+                <rect
+                  x="470"
+                  y="204"
+                  width="132"
+                  height="82"
+                  rx="8"
+                  fill="#0F131B"
+                  stroke="#334155"
+                />
+                <text
+                  x="486"
+                  y="234"
+                  fill="#F8FAFC"
+                  font-family="monospace"
+                  font-size="11"
+                  font-weight="700"
+                >
+                  MONGODB
+                </text>
+                <text x="486" y="254" fill="#CBD5E1" font-family="sans-serif" font-size="10.5">
+                  Users &amp; Trip Records
+                </text>
+              </svg>
+            </div>
+
+            <div class="project-top-row">
+              <span class="project-label project-label--violet">Full-Stack &amp; WebSockets</span>
+            </div>
+            <h3>BunkRide &ndash; Full-Stack Ride Booking Platform</h3>
+
+            <div class="project-kpi-strip" aria-label="Core system capabilities">
+              <div class="project-kpi-item">
+                <span class="project-kpi-value">Socket.IO</span>
+                <span class="project-kpi-label">Real-time location updates</span>
+              </div>
+              <div class="project-kpi-item">
+                <span class="project-kpi-value">JWT + Maps</span>
+                <span class="project-kpi-label">Rider &amp; Driver roles</span>
               </div>
             </div>
-            <span class="project-label">Full-Stack &amp; WebSockets</span>
-            <h3>BunkRide</h3>
+
             <div class="project-details">
               <p class="project-psi">
                 <strong>Problem:</strong> Ride booking needs live location updates between riders
@@ -825,6 +1296,7 @@
                 <strong>Impact:</strong> Working full-stack booking, cancellation and live tracking.
               </p>
             </div>
+
             <ul class="stack-pills">
               <li>React</li>
               <li>Node.js</li>
@@ -834,14 +1306,32 @@
               <li>JWT</li>
               <li>Google Maps API</li>
             </ul>
+
             <div class="project-links">
               <a
                 href="https://github.com/srujangandla/bunkride"
+                class="project-link-btn"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="View BunkRide repository on GitHub (opens in new tab)"
-                >Repo</a
               >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                  ></path>
+                </svg>
+                <span>GitHub</span>
+              </a>
+              <button type="button" class="project-detail-trigger" data-project-detail="bunkride">
+                <span>Architecture &amp; Notes</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
           </article>
         </div>
@@ -853,11 +1343,11 @@
           <span class="section-kicker">04 / Experience</span>
           <h2 class="section-title">Experience</h2>
           <p class="section-desc">
-            Internships, applied research initiatives, and independent system development.
+            Internship delivery, applied ML research, and independent engineering builds.
           </p>
         </div>
 
-        <div class="experience-timeline-wrapper achievements-timeline-wrapper">
+        <div class="experience-timeline-wrapper">
           <div class="timeline-track" aria-hidden="true"></div>
 
           <!-- Experience Entry 1: Thiranex Internship -->
@@ -865,16 +1355,18 @@
             <div class="timeline-marker" aria-hidden="true">
               <span class="timeline-dot"></span>
             </div>
-            <article class="glass-card timeline-card">
+            <article class="surface-card timeline-card">
               <div class="timeline-card-header">
-                <span class="timeline-date">24 Jul 2026 – 23 Aug 2026</span>
+                <span class="timeline-date">24 Jul 2026 &ndash; 23 Aug 2026</span>
                 <span class="timeline-tag">Internship</span>
               </div>
-              <h3 class="timeline-title">Data Science Intern &bull; Thiranex EduTech LLP</h3>
-              <p class="timeline-impact">
-                Completed 4 tasks on time: Data Cleaning &amp; Visualization, Predictive Modeling
-                with ML, Exploratory Data Analysis, and a Real-world Data Project.
-              </p>
+              <h3 class="timeline-title">Data Science Intern</h3>
+              <p class="timeline-org">Thiranex EduTech LLP</p>
+              <ul class="timeline-list">
+                <li>Completed all 4 assigned milestones on schedule across data and ML tasks.</li>
+                <li>Executed Data Cleaning &amp; Visualization and Exploratory Data Analysis.</li>
+                <li>Built Predictive Modeling with ML and delivered a Real-world Data Project.</li>
+              </ul>
             </article>
           </div>
 
@@ -883,17 +1375,27 @@
             <div class="timeline-marker" aria-hidden="true">
               <span class="timeline-dot"></span>
             </div>
-            <article class="glass-card timeline-card">
+            <article class="surface-card timeline-card">
               <div class="timeline-card-header">
-                <span class="timeline-date">2024 – Present</span>
+                <span class="timeline-date">2024 &ndash; Present</span>
                 <span class="timeline-tag">Projects &amp; Research</span>
               </div>
               <h3 class="timeline-title">Independent &amp; Academic Projects</h3>
-              <p class="timeline-impact">
-                Engineered end-to-end ML and full-stack systems: telecom anomaly detection,
-                epidemiological surge modeling, wearable HAR deep learning, and a real-time
-                ride-booking platform.
-              </p>
+              <p class="timeline-org">CBIT, Hyderabad &middot; Applied ML &amp; Full-Stack</p>
+              <ul class="timeline-list">
+                <li>
+                  Built leakage-safe ML pipelines for telecom KPI availability and district outbreak
+                  forecasting.
+                </li>
+                <li>
+                  Engineered decoupled 1D-CNN and Convolutional Autoencoder systems for wearable
+                  sensor inference.
+                </li>
+                <li>
+                  Developed and documented full-stack booking and telemetry applications using MERN
+                  and Streamlit.
+                </li>
+              </ul>
             </article>
           </div>
         </div>
@@ -905,16 +1407,16 @@
           <span class="section-kicker">05 / Certifications</span>
           <h2 class="section-title">Certifications</h2>
           <p class="section-desc">
-            Formal training programs, industry credentials, and verified domain skills.
+            Verified credentials, internship completion, and structured analytical training.
           </p>
         </div>
 
         <div class="certifications-grid">
           <!-- Certification Card 1: Thiranex EduTech -->
-          <article class="glass-card cert-card fade-element">
+          <article class="surface-card cert-card fade-element">
             <div class="cert-card-header">
               <span class="cert-issuer">Thiranex EduTech LLP</span>
-              <span class="cert-date">24 Jul 2026 – 23 Aug 2026</span>
+              <span class="cert-date">24 Jul 2026 &ndash; 23 Aug 2026</span>
             </div>
             <h3 class="cert-title">Data Science Internship Certificate</h3>
             <p class="cert-detail">
@@ -925,19 +1427,16 @@
               <span class="cert-id-label">Credential ID:</span>
               <span class="cert-id-code">THX-JUL2426-376</span>
             </div>
-            <div class="cert-actions">
-              <!-- TODO: Add certificate URL/PDF path, add href, and remove hidden attribute -->
-              <a target="_blank" rel="noopener noreferrer" class="btn btn-glass cert-btn" hidden
-                >View Certificate</a
-              >
-            </div>
+            <!-- TODO: Add certificate URL/PDF path, add href, and remove hidden attribute -->
+            <a target="_blank" rel="noopener noreferrer" class="btn btn-primary cert-btn" hidden
+              >View Certificate</a
+            >
           </article>
 
           <!-- Certification Card 2: Winter Certification Program 2025 -->
-          <article class="glass-card cert-card fade-element">
+          <article class="surface-card cert-card fade-element">
             <div class="cert-card-header">
-              <!-- TODO: Supply issuer name and remove hidden attribute -->
-              <span class="cert-issuer" hidden></span>
+              <span class="cert-issuer">Data Analytics &amp; BI</span>
               <span class="cert-date">Dec 2025</span>
             </div>
             <h3 class="cert-title">Winter Certification Program 2025: Data Analytics &amp; BI</h3>
@@ -948,87 +1447,72 @@
               <span class="cert-id-label">Credential ID:</span>
               <span class="cert-id-code">DAWCP2025CSRBOX229</span>
             </div>
-            <div class="cert-actions">
-              <!-- TODO: Add certificate URL/PDF path, add href, and remove hidden attribute -->
-              <a target="_blank" rel="noopener noreferrer" class="btn btn-glass cert-btn" hidden
-                >View Certificate</a
-              >
-            </div>
+            <!-- TODO: Add certificate URL/PDF path, add href, and remove hidden attribute -->
+            <a target="_blank" rel="noopener noreferrer" class="btn btn-primary cert-btn" hidden
+              >View Certificate</a
+            >
           </article>
-
-          <!-- =================================================================
-             HOW TO ADD A NEW CERTIFICATION CARD:
-             Duplicate the article block below, fill in the details, and remove the hidden attribute from the button.
-             ================================================================= -->
-          <!--
-        <article class="glass-card cert-card fade-element">
-          <div class="cert-card-header">
-            <span class="cert-issuer">ISSUER_NAME</span>
-            <span class="cert-date">MONTH YEAR</span>
-          </div>
-          <h3 class="cert-title">CERTIFICATE_TITLE</h3>
-          <p class="cert-detail">Key topics and capabilities demonstrated.</p>
-          <div class="cert-meta">
-            <span class="cert-id-label">Credential ID:</span>
-            <span class="cert-id-code">CREDENTIAL_ID</span>
-          </div>
-          <div class="cert-actions">
-            <a href="CERTIFICATE_URL" target="_blank" rel="noopener noreferrer" class="btn btn-glass cert-btn">View Certificate</a>
-          </div>
-        </article>
-        --></div>
-      </section>
-
-      <!-- Achievements Section -->
-      <!-- TODO: Add at least 2 verified achievements and remove the hidden attribute below -->
-      <section id="achievements" class="section-container" hidden>
-        <div class="section-header fade-element">
-          <span class="section-kicker">Achievements</span>
-          <h2 class="section-title">Achievements</h2>
-          <p class="section-desc">
-            Key milestones across applied research, hackathons, and academic honors.
-          </p>
-        </div>
-
-        <div class="achievements-timeline-wrapper">
-          <div class="timeline-track" aria-hidden="true"></div>
         </div>
       </section>
+
+      <!--
+        Achievements Section:
+        Add verified achievements here only when real entries are ready.
+      -->
 
       <!-- Contact Section -->
       <section id="contact" class="section-container">
         <div class="fade-element">
-          <div class="glass-card contact-card" id="contact-panel">
+          <div class="surface-card contact-card" id="contact-panel">
             <div class="contact-header">
-              <span class="section-kicker contact-kicker">06 / Contact</span>
-              <div class="contact-status-wrapper">
-                <span class="status-pill contact-status">
-                  <span class="status-pulse" aria-hidden="true"></span>
-                  Open to Opportunities
-                </span>
-              </div>
-              <h2 class="contact-title">Let's connect</h2>
+              <span class="section-kicker">06 / Contact</span>
+              <h2 class="contact-title">Let's build something measurable.</h2>
               <p class="contact-description">
-                Actively looking for internship and entry-level opportunities across
+                Actively seeking internship and entry-level opportunities across
                 <strong>ML Engineer</strong>, <strong>AI Engineer</strong>,
-                <strong>Data Scientist</strong>, and <strong>Data Analyst</strong> roles. Whether
-                you have an open position or want to discuss machine learning systems, feel free to
-                reach out.
+                <strong>Data Scientist</strong>, and <strong>Data Analyst</strong> roles. If you
+                have an open role or want to discuss applied machine learning systems, reach out.
               </p>
             </div>
 
-            <!-- Email Action Box -->
-            <div class="email-action-box">
-              <div class="email-details">
-                <span class="email-label">DIRECT EMAIL</span>
-                <a
-                  href="mailto:srujangandla4@gmail.com"
-                  class="email-link"
-                  id="emailLink"
-                  aria-label="Send email to Srujan"
+            <div class="contact-grid">
+              <!-- Email Action Box -->
+              <div class="email-action-box">
+                <div class="email-details">
+                  <span class="contact-box-label">Direct Email</span>
+                  <a
+                    href="mailto:srujangandla4@gmail.com"
+                    class="email-link"
+                    id="emailLink"
+                    aria-label="Send email to Srujan Gandla"
+                  >
+                    <svg
+                      class="email-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                      ></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <span class="email-text">srujangandla4@gmail.com</span>
+                  </a>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn btn-secondary copy-btn"
+                  id="copyEmailBtn"
+                  aria-label="Copy email address to clipboard"
                 >
                   <svg
-                    class="email-icon"
+                    class="copy-icon"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -1037,55 +1521,52 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
-                    <path
-                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-                    ></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                   </svg>
-                  <span class="email-text">srujangandla4@gmail.com</span>
-                </a>
+                  <svg
+                    class="check-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span class="copy-text">Copy</span>
+                </button>
               </div>
 
-              <button
-                type="button"
-                class="btn btn-glass copy-btn"
-                id="copyEmailBtn"
-                aria-label="Copy email address to clipboard"
-              >
-                <svg
-                  class="copy-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <svg
-                  class="check-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span class="copy-text">Copy</span>
-              </button>
+              <!-- Location Box -->
+              <div class="location-box">
+                <span class="contact-box-label">Location</span>
+                <div class="location-value">
+                  <svg
+                    class="location-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>Hyderabad, India</span>
+                </div>
+              </div>
             </div>
 
-            <!-- Social Links & Action -->
+            <!-- Social Links & Resume -->
             <div class="contact-links" aria-label="Professional Profiles and Resume">
               <a
                 href="https://www.linkedin.com/in/srujangandla2504/"
-                class="btn btn-glass social-btn"
+                class="btn btn-secondary social-btn"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Profile (opens in new tab)"
@@ -1110,7 +1591,7 @@
 
               <a
                 href="https://github.com/srujangandla"
-                class="btn btn-glass social-btn"
+                class="btn btn-secondary social-btn"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Profile (opens in new tab)"
@@ -1133,7 +1614,7 @@
 
               <a
                 href="https://leetcode.com/u/srujangandla2504/"
-                class="btn btn-glass social-btn"
+                class="btn btn-secondary social-btn"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LeetCode Profile (opens in new tab)"
@@ -1146,10 +1627,9 @@
                 <span>LeetCode</span>
               </a>
 
-              <!-- Resume Button in Contact -->
               <a
                 href="/assets/resume.pdf"
-                class="btn btn-glass social-btn"
+                class="btn btn-primary social-btn"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open Resume PDF in new tab"
@@ -1177,20 +1657,69 @@
       </section>
     </main>
 
+    <!-- Project Architecture & Case Study Modal -->
+    <div
+      class="project-modal-backdrop"
+      id="projectModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="projectModalTitle"
+      hidden
+    >
+      <div class="project-modal-dialog">
+        <div class="modal-header">
+          <div>
+            <span class="modal-kicker" id="projectModalCategory">Project Breakdown</span>
+            <h3 class="modal-title" id="projectModalTitle">Project Title</h3>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="projectModalClose"
+            aria-label="Close project technical breakdown"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-sections" id="projectModalBody"></div>
+      </div>
+    </div>
+
     <!-- Semantic Footer -->
     <footer class="site-footer">
       <div class="footer-container">
         <div class="footer-info">
-          <p class="footer-title">Srujan Gandla</p>
+          <p class="footer-title">Srujan Gandla &middot; Hyderabad, India</p>
           <p class="footer-meta">Building intelligent systems from real-world data.</p>
         </div>
+
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#contact">Contact</a>
+        </nav>
       </div>
     </footer>
 
-    <!-- Floating Glass Back-to-Top Button (Appears after 600px scroll) -->
+    <!-- Floating Back-to-Top Button -->
     <button
       type="button"
-      class="floating-back-to-top glass-card"
+      class="floating-back-to-top"
       id="floatingBackToTop"
       aria-label="Back to top of page"
     >
@@ -1207,7 +1736,7 @@
       </svg>
     </button>
 
-    <!-- Modular ES6+ Entry Point (Bundled by Vite) -->
+    <!-- Modular ES6+ Entry Point -->
     <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>

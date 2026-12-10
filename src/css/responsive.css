@@ -1,11 +1,10 @@
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS & REDUCED-MOTION ACCESSIBILITY
-   Targets: 320px–480px (Mobile), 481px–768px (Tablet), 769px–1440px (Laptop), 1440px+ (Desktop)
+   Verified Targets: 320px, 375px, 768px, 1024px, 1440px, 1920px
    ========================================================================== */
 
-/* Mobile adjustments (<= 600px) */
 @media (max-width: 600px) {
-  .achievements-timeline-wrapper {
+  .experience-timeline-wrapper {
     padding-left: 1.5rem;
   }
 
@@ -27,7 +26,6 @@
   }
 }
 
-/* Tablet & Mobile performance optimizations (<= 768px) */
 @media (max-width: 768px) {
   .nebula-3,
   .nebula-4 {
@@ -40,17 +38,11 @@
     height: 380px;
     bottom: -240px;
   }
-
-  .hero-badge {
-    white-space: normal;
-  }
 }
 
-/* Small tablet & larger phones (640px+) */
 @media (min-width: 640px) {
-  .hero-stat-strip {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
+  .about-meta-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .skills-grid {
@@ -71,6 +63,10 @@
     align-self: center;
   }
 
+  .contact-grid {
+    grid-template-columns: 1.35fr 0.65fr;
+  }
+
   .footer-container {
     flex-direction: row;
     align-items: center;
@@ -78,7 +74,6 @@
   }
 }
 
-/* Laptops & Desktops (769px+) */
 @media (min-width: 769px) {
   .nav-toggle {
     display: none;
@@ -91,7 +86,7 @@
     position: static;
     width: auto;
     padding: 0;
-    gap: clamp(0.85rem, 1.7vw, 2rem);
+    gap: clamp(0.9rem, 1.8vw, 2rem);
     background: transparent;
     border-bottom: none;
     box-shadow: none;
@@ -100,7 +95,7 @@
   }
 
   .nav-link {
-    font-size: clamp(0.85rem, 1.1vw, 0.95rem);
+    font-size: clamp(0.85rem, 1.05vw, 0.925rem);
   }
 
   .projects-grid {
@@ -108,58 +103,17 @@
   }
 }
 
-/* Hero Space Scene & Content Layout (< 960px vs >= 960px) */
-@media (max-width: 959px) {
-  .hero-content {
-    width: 100%;
-    max-width: 640px;
-  }
-
-  .hero-card-side {
-    width: 100%;
-    max-width: 320px;
-    height: 280px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 1.5rem auto 0;
-    position: relative;
-  }
-
-  .hero-space-scene {
-    min-height: 280px;
-  }
-
-  .ringed-planet-system {
-    transform: scale(0.82);
-  }
-}
-
 @media (min-width: 960px) {
   .hero-layout {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 48px;
-    align-items: center;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3.25rem;
   }
 
-  .hero-content {
-    max-width: 680px;
-  }
-
-  .hero-card-side {
-    width: 100%;
-    max-width: 440px;
-    height: 380px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    justify-self: center;
-    align-self: center;
-    position: relative;
+  .about-editorial-grid {
+    grid-template-columns: 1.2fr 0.8fr;
   }
 }
 
-/* Wide Laptops & Large Desktops (1024px+) */
 @media (min-width: 1024px) {
   .skills-grid {
     grid-template-columns: repeat(6, 1fr);
@@ -175,14 +129,10 @@
   .skills-grid .skill-panel:nth-child(5) {
     grid-column: span 2;
   }
-
-  .certifications-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 
 /* ==========================================================================
-   ACCESSIBILITY: PREFERS-REDUCED-MOTION
+   PREFERS-REDUCED-MOTION
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -213,18 +163,11 @@
     animation: none !important;
   }
 
-  .ringed-planet-system,
-  .planet-moon-track {
-    animation: none !important;
-    transform: none !important;
-  }
-
   .hero-stagger-1,
   .hero-stagger-2,
   .hero-stagger-3,
   .hero-stagger-4,
-  .hero-stagger-5,
-  .hero-stagger-6 {
+  .hero-stagger-5 {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -236,17 +179,14 @@
     transition: none !important;
   }
 
-  .glass-card:hover {
-    transform: none !important;
-  }
-
+  .surface-card:hover,
+  .project-card:hover,
+  .project-card:hover .project-preview img,
+  .project-card:hover .project-preview-svg,
   .btn:hover,
   .skill-pill:hover,
-  .floating-back-to-top:hover,
-  .timeline-dot,
-  .timeline-entry:hover .timeline-dot,
-  .btn-view-projects:hover .btn-arrow-down {
+  .stat-card:hover,
+  .floating-back-to-top:hover {
     transform: none !important;
-    animation: none !important;
   }
 }

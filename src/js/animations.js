@@ -6,7 +6,7 @@ import {
 } from './utilities.js';
 
 /**
- * Initializes scroll-triggered fade-up animations (IntersectionObserver)
+ * Initializes scroll-triggered fade-up reveal animations (IntersectionObserver)
  * and space background scroll parallax (Nebula 0.03x, Milky-Way 0.05x).
  */
 export function initAnimations() {
@@ -29,8 +29,8 @@ export function initAnimations() {
         },
         {
           root: null,
-          rootMargin: '0px 0px -40px 0px',
-          threshold: 0.12
+          rootMargin: '0px 0px -36px 0px',
+          threshold: 0.1
         }
       );
 

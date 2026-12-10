@@ -1,9 +1,9 @@
 import { getReducedMotionQuery, isFinePointerDevice, randomRange } from './utilities.js';
 
 /**
- * 2D Canvas Starfield Engine:
- * - 4 depth layers with pre-rendered offscreen dot & glow sprites
- * - Depth-of-field bokeh sprites, idle constellation lines, shooting stars
+ * 2D Canvas Galaxy Starfield Engine:
+ * - 4 depth layers with pre-rendered offscreen star dot & cosmic glow sprites
+ * - Depth-of-field bokeh sprites, idle constellation lines, shooting stars, and scroll warp
  * - Hardware-concurrency scaling, DPR capped at 1.5, adaptive quality benchmark
  * - Pauses automatically on tab hide or when canvas leaves viewport
  */
@@ -24,10 +24,10 @@ export function initStarfield() {
       {
         name: 'far_dust',
         ratio: 0.55,
-        radiusMin: 0.3,
-        radiusMax: 0.6,
-        opacityMin: 0.2,
-        opacityMax: 0.4,
+        radiusMin: 0.35,
+        radiusMax: 0.65,
+        opacityMin: 0.22,
+        opacityMax: 0.42,
         speedMin: 3.0,
         speedMax: 6.0,
         driftAngle: -1.15,
@@ -39,7 +39,7 @@ export function initStarfield() {
       {
         name: 'far',
         ratio: 0.25,
-        radiusMin: 0.6,
+        radiusMin: 0.65,
         radiusMax: 1.0,
         opacityMin: 0.35,
         opacityMax: 0.6,
@@ -57,7 +57,7 @@ export function initStarfield() {
         radiusMin: 1.0,
         radiusMax: 1.5,
         opacityMin: 0.5,
-        opacityMax: 0.8,
+        opacityMax: 0.82,
         speedMin: 12.0,
         speedMax: 24.0,
         driftAngle: -1.15,
@@ -70,11 +70,11 @@ export function initStarfield() {
         name: 'near',
         ratio: 0.05,
         radiusMin: 1.5,
-        radiusMax: 2.4,
-        opacityMin: 0.7,
+        radiusMax: 2.3,
+        opacityMin: 0.72,
         opacityMax: 1.0,
         speedMin: 24.0,
-        speedMax: 45.0,
+        speedMax: 42.0,
         driftAngle: -1.15,
         parallaxScroll: 0.1,
         parallaxMouse: 28,
@@ -87,7 +87,7 @@ export function initStarfield() {
       periodMin: 2.0,
       periodMax: 7.0,
       amplitudeNormal: 0.25,
-      amplitudeBright: 0.65,
+      amplitudeBright: 0.6,
       brightRatio: 0.08
     },
 
@@ -97,8 +97,8 @@ export function initStarfield() {
       countMax: 14,
       radiusMin: 14,
       radiusMax: 40,
-      opacityMin: 0.03,
-      opacityMax: 0.07,
+      opacityMin: 0.025,
+      opacityMax: 0.06,
       speedMin: 35.0,
       speedMax: 55.0,
       parallaxMouse: 34
@@ -191,40 +191,40 @@ export function initStarfield() {
   let qualityBenchmarkDone = false;
   window.__measuredFps = 60;
 
-  // Offscreen Layer 4 glow sprite
+  // Offscreen Layer 4 glow sprite (cool starlight + subtle electric-blue halo)
   const glowSpriteCanvas = document.createElement('canvas');
   glowSpriteCanvas.width = 64;
   glowSpriteCanvas.height = 64;
   const glowCtx = glowSpriteCanvas.getContext('2d');
   const glowGrad = glowCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  glowGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  glowGrad.addColorStop(0.25, 'rgba(255, 255, 255, 0.65)');
-  glowGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0.18)');
-  glowGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  glowGrad.addColorStop(0, 'rgba(248, 250, 252, 1)');
+  glowGrad.addColorStop(0.25, 'rgba(147, 197, 253, 0.65)');
+  glowGrad.addColorStop(0.55, 'rgba(129, 140, 248, 0.22)');
+  glowGrad.addColorStop(1, 'rgba(59, 130, 246, 0)');
   glowCtx.fillStyle = glowGrad;
   glowCtx.fillRect(0, 0, 64, 64);
 
-  // Offscreen bokeh sprite
+  // Offscreen bokeh sprite (subtle blue/violet cosmic depth-of-field)
   const bokehSpriteCanvas = document.createElement('canvas');
   bokehSpriteCanvas.width = 96;
   bokehSpriteCanvas.height = 96;
   const bokehCtx = bokehSpriteCanvas.getContext('2d');
   const bokehGrad = bokehCtx.createRadialGradient(48, 48, 0, 48, 48, 48);
-  bokehGrad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
-  bokehGrad.addColorStop(0.35, 'rgba(255, 255, 255, 0.50)');
-  bokehGrad.addColorStop(0.7, 'rgba(255, 255, 255, 0.14)');
-  bokehGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  bokehGrad.addColorStop(0, 'rgba(191, 219, 254, 0.92)');
+  bokehGrad.addColorStop(0.35, 'rgba(129, 140, 248, 0.45)');
+  bokehGrad.addColorStop(0.7, 'rgba(96, 165, 250, 0.14)');
+  bokehGrad.addColorStop(1, 'rgba(59, 130, 246, 0)');
   bokehCtx.fillStyle = bokehGrad;
   bokehCtx.fillRect(0, 0, 96, 96);
 
   // Offscreen circular star dot sprites
-  const starDotSprites = [0.5, 0.8, 1.2, 1.8, 2.4].map((radius) => {
+  const starDotSprites = [0.5, 0.8, 1.2, 1.8, 2.3].map((radius) => {
     const dotCanvas = document.createElement('canvas');
     const dotDim = Math.ceil((radius + 1) * 2);
     dotCanvas.width = dotDim;
     dotCanvas.height = dotDim;
     const dotCtx = dotCanvas.getContext('2d');
-    dotCtx.fillStyle = '#ffffff';
+    dotCtx.fillStyle = radius >= 1.8 ? '#dbeafe' : '#f8fafc';
     dotCtx.beginPath();
     dotCtx.arc(dotDim / 2, dotDim / 2, radius, 0, Math.PI * 2);
     dotCtx.fill();
@@ -237,9 +237,9 @@ export function initStarfield() {
   shootingStarSprite.height = 8;
   const ssCtx = shootingStarSprite.getContext('2d');
   const ssGrad = ssCtx.createLinearGradient(0, 0, 200, 0);
-  ssGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-  ssGrad.addColorStop(0.7, 'rgba(255, 255, 255, 0.45)');
-  ssGrad.addColorStop(1, 'rgba(255, 255, 255, 0.95)');
+  ssGrad.addColorStop(0, 'rgba(96, 165, 250, 0)');
+  ssGrad.addColorStop(0.7, 'rgba(191, 219, 254, 0.5)');
+  ssGrad.addColorStop(1, 'rgba(248, 250, 252, 0.95)');
   ssCtx.strokeStyle = ssGrad;
   ssCtx.lineWidth = 1.6;
   ssCtx.lineCap = 'round';
@@ -247,7 +247,7 @@ export function initStarfield() {
   ssCtx.moveTo(2, 4);
   ssCtx.lineTo(196, 4);
   ssCtx.stroke();
-  ssCtx.fillStyle = '#ffffff';
+  ssCtx.fillStyle = '#f8fafc';
   ssCtx.beginPath();
   ssCtx.arc(196, 4, 1.5, 0, Math.PI * 2);
   ssCtx.fill();
@@ -459,7 +459,7 @@ export function initStarfield() {
 
     ctx.save();
     ctx.lineWidth = 1;
-    ctx.strokeStyle = `rgba(255, 255, 255, ${(0.08 * constellationAlpha).toFixed(3)})`;
+    ctx.strokeStyle = `rgba(96, 165, 250, ${(0.1 * constellationAlpha).toFixed(3)})`;
 
     let linesDrawn = 0;
     const maxLines = CONFIG.constellations.maxLines;
@@ -496,7 +496,7 @@ export function initStarfield() {
       const layer = CONFIG.layers[star.layerIndex];
       if (layer.hasGlow) {
         const glowSize = star.radius * 7;
-        ctx.globalAlpha = star.baseOpacity * 0.75;
+        ctx.globalAlpha = star.baseOpacity * 0.7;
         ctx.drawImage(
           glowSpriteCanvas,
           star.x - glowSize / 2,
@@ -665,7 +665,7 @@ export function initStarfield() {
 
         if (layer.hasGlow) {
           const glowSize = star.radius * 7;
-          ctx.globalAlpha = currentOpacity * 0.75;
+          ctx.globalAlpha = currentOpacity * 0.72;
           ctx.drawImage(
             glowSpriteCanvas,
             drawX - glowSize / 2,
@@ -677,7 +677,7 @@ export function initStarfield() {
 
         if (currentWarpStreak > 0.5) {
           ctx.lineWidth = star.radius * 2;
-          ctx.strokeStyle = `rgba(255, 255, 255, ${currentOpacity.toFixed(3)})`;
+          ctx.strokeStyle = `rgba(226, 232, 240, ${currentOpacity.toFixed(3)})`;
           ctx.lineCap = 'round';
           ctx.beginPath();
           ctx.moveTo(drawX, drawY - currentWarpStreak * 0.5);
@@ -713,8 +713,8 @@ export function initStarfield() {
 
         const bokehCycle = (timeSeconds / bokeh.twinklePeriod) * Math.PI * 2 + bokeh.twinklePhase;
         const opacity = Math.max(
-          0.02,
-          Math.min(0.08, bokeh.baseOpacity * (1 + 0.3 * Math.sin(bokehCycle)))
+          0.015,
+          Math.min(0.065, bokeh.baseOpacity * (1 + 0.3 * Math.sin(bokehCycle)))
         );
 
         ctx.globalAlpha = opacity;
