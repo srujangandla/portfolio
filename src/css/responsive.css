@@ -31,6 +31,12 @@
     display: contents;
   }
 
+  .nebula-1,
+  .nebula-2 {
+    width: 540px;
+    height: 400px;
+  }
+
   .nebula-3,
   .nebula-4 {
     display: none;

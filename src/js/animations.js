@@ -39,21 +39,28 @@ export function initAnimations() {
     }
   }
 
-  // 2. Space Background Scroll Parallax (disabled on coarse pointers & reduced motion)
+  // 2. Space Background Scroll Parallax & Section Atmosphere Continuity
   const nebulaLayer = document.getElementById('spaceNebula');
   const milkywayLayer = document.getElementById('spaceMilkyway');
+  const planetLayer = document.querySelector('.space-planet-layer');
 
-  if ((nebulaLayer || milkywayLayer) && !isCoarsePointerDevice()) {
+  if ((nebulaLayer || milkywayLayer || planetLayer) && !isCoarsePointerDevice()) {
     const motionQuery = getReducedMotionQuery();
     let activeListener = false;
 
     const updateParallax = () => {
       const latestScrollY = window.scrollY || document.documentElement.scrollTop;
+      const heroDepthRatio = Math.min(1, latestScrollY / Math.max(window.innerHeight * 0.9, 500));
+
       if (nebulaLayer) {
-        nebulaLayer.style.transform = `translate3d(0, ${-(latestScrollY * 0.03).toFixed(2)}px, 0)`;
+        nebulaLayer.style.transform = `translate3d(0, ${-(latestScrollY * 0.025).toFixed(2)}px, 0)`;
+        nebulaLayer.style.opacity = (1 - heroDepthRatio * 0.28).toFixed(3);
       }
       if (milkywayLayer) {
-        milkywayLayer.style.transform = `translate3d(0, ${-(latestScrollY * 0.05).toFixed(2)}px, 0)`;
+        milkywayLayer.style.transform = `translate3d(0, ${-(latestScrollY * 0.045).toFixed(2)}px, 0)`;
+      }
+      if (planetLayer) {
+        planetLayer.style.opacity = (1 - heroDepthRatio * 0.65).toFixed(3);
       }
     };
 
@@ -72,8 +79,12 @@ export function initAnimations() {
         window.removeEventListener('scroll', onScrollParallax);
         activeListener = false;
       }
-      if (nebulaLayer) nebulaLayer.style.transform = '';
+      if (nebulaLayer) {
+        nebulaLayer.style.transform = '';
+        nebulaLayer.style.opacity = '';
+      }
       if (milkywayLayer) milkywayLayer.style.transform = '';
+      if (planetLayer) planetLayer.style.opacity = '';
     };
 
     if (!motionQuery.matches) {
