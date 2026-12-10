@@ -1,0 +1,24 @@
+{
+  "name": "srujan-gandla-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal portfolio of Srujan Gandla — B.E. AI & Data Science at CBIT Hyderabad",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src/js vite.config.js",
+    "lint:fix": "eslint src/js vite.config.js --fix",
+    "format": "prettier --write \"src/**/*.{js,css}\" index.html vite.config.js eslint.config.js",
+    "format:check": "prettier --check \"src/**/*.{js,css}\" index.html vite.config.js eslint.config.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "eslint": "^9.18.0",
+    "eslint-config-prettier": "^10.0.1",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "vite": "^6.0.11"
+  }
+}

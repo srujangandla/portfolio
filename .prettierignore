@@ -1,0 +1,8 @@
+dist
+node_modules
+public
+assets
+package-lock.json
+README.md
+styles.css
+script.js

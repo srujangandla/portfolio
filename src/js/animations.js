@@ -1,0 +1,101 @@
+import {
+  getReducedMotionQuery,
+  isCoarsePointerDevice,
+  prefersReducedMotion,
+  rafThrottle
+} from './utilities.js';
+
+/**
+ * Initializes scroll-triggered fade-up animations (IntersectionObserver)
+ * and space background scroll parallax (Nebula 0.03x, Milky-Way 0.05x).
+ */
+export function initAnimations() {
+  const cleanups = [];
+
+  // 1. Scroll Fade-Up via IntersectionObserver
+  const fadeElements = document.querySelectorAll('.fade-element');
+  if (fadeElements.length > 0) {
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+      fadeElements.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const fadeObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          root: null,
+          rootMargin: '0px 0px -40px 0px',
+          threshold: 0.12
+        }
+      );
+
+      fadeElements.forEach((el) => fadeObserver.observe(el));
+      cleanups.push(() => fadeObserver.disconnect());
+    }
+  }
+
+  // 2. Space Background Scroll Parallax (disabled on coarse pointers & reduced motion)
+  const nebulaLayer = document.getElementById('spaceNebula');
+  const milkywayLayer = document.getElementById('spaceMilkyway');
+
+  if ((nebulaLayer || milkywayLayer) && !isCoarsePointerDevice()) {
+    const motionQuery = getReducedMotionQuery();
+    let activeListener = false;
+
+    const updateParallax = () => {
+      const latestScrollY = window.scrollY || document.documentElement.scrollTop;
+      if (nebulaLayer) {
+        nebulaLayer.style.transform = `translate3d(0, ${-(latestScrollY * 0.03).toFixed(2)}px, 0)`;
+      }
+      if (milkywayLayer) {
+        milkywayLayer.style.transform = `translate3d(0, ${-(latestScrollY * 0.05).toFixed(2)}px, 0)`;
+      }
+    };
+
+    const onScrollParallax = rafThrottle(updateParallax);
+
+    const enableParallax = () => {
+      if (!activeListener) {
+        window.addEventListener('scroll', onScrollParallax, { passive: true });
+        activeListener = true;
+      }
+      updateParallax();
+    };
+
+    const disableParallax = () => {
+      if (activeListener) {
+        window.removeEventListener('scroll', onScrollParallax);
+        activeListener = false;
+      }
+      if (nebulaLayer) nebulaLayer.style.transform = '';
+      if (milkywayLayer) milkywayLayer.style.transform = '';
+    };
+
+    if (!motionQuery.matches) {
+      enableParallax();
+    }
+
+    const onMotionChange = (event) => {
+      if (event.matches) {
+        disableParallax();
+      } else {
+        enableParallax();
+      }
+    };
+
+    motionQuery.addEventListener('change', onMotionChange);
+    cleanups.push(() => {
+      disableParallax();
+      motionQuery.removeEventListener('change', onMotionChange);
+    });
+  }
+
+  return () => {
+    cleanups.forEach((fn) => fn());
+  };
+}
