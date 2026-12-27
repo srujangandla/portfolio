@@ -998,18 +998,309 @@
           <!-- Project 2: Network Service Availability Prediction -->
           <article class="project-card surface-card fade-element" id="project-network-telemetry">
             <div class="project-preview">
-              <picture>
-                <source srcset="/assets/network-features.webp" type="image/webp" />
-                <img
-                  class="project-preview-img"
-                  src="/assets/network-features.png"
-                  alt="Random Forest feature importances across engineered telecom KPI telemetry windows"
-                  width="790"
-                  height="590"
-                  loading="lazy"
-                  decoding="async"
+              <svg
+                class="project-preview-svg"
+                viewBox="0 0 640 360"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="5-stage retrospective anomaly classification architecture diagram for Network Service Availability Prediction"
+              >
+                <rect width="640" height="360" fill="#080B14" />
+                <path
+                  d="M0 72 H640 M0 144 H640 M0 216 H640 M0 288 H640 M128 0 V360 M256 0 V360 M384 0 V360 M512 0 V360"
+                  stroke="#1E293B"
+                  stroke-opacity="0.45"
                 />
-              </picture>
+
+                <!-- Stage 1: Telecom KPI Input -->
+                <rect
+                  x="26"
+                  y="34"
+                  width="174"
+                  height="114"
+                  rx="8"
+                  fill="#0F131B"
+                  stroke="#334155"
+                />
+                <text
+                  x="40"
+                  y="57"
+                  fill="#60A5FA"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                >
+                  01. TELECOM KPI INPUT
+                </text>
+                <text
+                  x="40"
+                  y="81"
+                  fill="#E2E8F0"
+                  font-family="sans-serif"
+                  font-size="10.5"
+                  font-weight="600"
+                >
+                  32,000 trace windows
+                </text>
+                <text x="40" y="100" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  18 original KPIs
+                </text>
+                <text x="40" y="118" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  Network measurements
+                </text>
+
+                <!-- Flow 1 -> 2 -->
+                <path d="M200 91 H232" stroke="#3B82F6" stroke-width="2" />
+                <polygon points="228,87 234,91 228,95" fill="#3B82F6" />
+
+                <!-- Stage 2: Data Preprocessing -->
+                <rect
+                  x="234"
+                  y="34"
+                  width="174"
+                  height="114"
+                  rx="8"
+                  fill="#0F131B"
+                  stroke="#3B82F6"
+                />
+                <text
+                  x="248"
+                  y="57"
+                  fill="#60A5FA"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                >
+                  02. PREPROCESSING
+                </text>
+                <text
+                  x="248"
+                  y="81"
+                  fill="#E2E8F0"
+                  font-family="sans-serif"
+                  font-size="10.5"
+                  font-weight="600"
+                >
+                  Data cleaning &amp; prep
+                </text>
+                <text x="248" y="100" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  Exclude leaky text fields
+                </text>
+                <text x="248" y="118" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  Window normalization
+                </text>
+
+                <!-- Flow 2 -> 3 -->
+                <path d="M408 91 H440" stroke="#22D3EE" stroke-width="2" />
+                <polygon points="436,87 442,91 436,95" fill="#22D3EE" />
+
+                <!-- Stage 3: Feature Engineering -->
+                <rect
+                  x="442"
+                  y="34"
+                  width="172"
+                  height="114"
+                  rx="8"
+                  fill="#111622"
+                  stroke="#22D3EE"
+                />
+                <text
+                  x="456"
+                  y="57"
+                  fill="#22D3EE"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                >
+                  03. FEATURE ENG.
+                </text>
+                <text
+                  x="456"
+                  y="81"
+                  fill="#F8FAFC"
+                  font-family="sans-serif"
+                  font-size="10.5"
+                  font-weight="600"
+                >
+                  110 engineered features
+                </text>
+                <text x="456" y="100" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  KPI statistical descriptors
+                </text>
+                <text x="456" y="118" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  Network context signals
+                </text>
+
+                <!-- Flow 3 -> 4 (step-down path) -->
+                <path
+                  d="M528 148 V170 H136 V190"
+                  stroke="#22D3EE"
+                  stroke-width="1.75"
+                  stroke-dasharray="4 3"
+                />
+                <polygon points="132,186 136,192 140,186" fill="#22D3EE" />
+
+                <!-- Stage 4: Model Training -->
+                <rect
+                  x="26"
+                  y="192"
+                  width="220"
+                  height="132"
+                  rx="8"
+                  fill="#111622"
+                  stroke="#3B82F6"
+                />
+                <text
+                  x="40"
+                  y="216"
+                  fill="#F8FAFC"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                >
+                  04. MODEL TRAINING
+                </text>
+                <text
+                  x="40"
+                  y="241"
+                  fill="#60A5FA"
+                  font-family="sans-serif"
+                  font-size="10.5"
+                  font-weight="600"
+                >
+                  Class-weighted Random Forest
+                </text>
+                <text x="40" y="262" fill="#CBD5E1" font-family="sans-serif" font-size="10">
+                  Stratified 70/15/15 split
+                </text>
+                <text x="40" y="281" fill="#94A3B8" font-family="sans-serif" font-size="9.5">
+                  vs Majority &amp; Logistic baselines
+                </text>
+                <text x="40" y="302" fill="#64748B" font-family="monospace" font-size="9">
+                  Imbalance: 3.86% anomalous
+                </text>
+
+                <!-- Flow 4 -> 5 -->
+                <path d="M246 258 H274" stroke="#60A5FA" stroke-width="2" />
+                <polygon points="270,254 276,258 270,262" fill="#60A5FA" />
+
+                <!-- Stage 5: Classification Output -->
+                <rect
+                  x="276"
+                  y="192"
+                  width="170"
+                  height="132"
+                  rx="8"
+                  fill="#0F131B"
+                  stroke="#8B5CF6"
+                />
+                <text
+                  x="290"
+                  y="216"
+                  fill="#A78BFA"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                >
+                  05. CLASSIFICATION
+                </text>
+                <rect
+                  x="290"
+                  y="230"
+                  width="142"
+                  height="26"
+                  rx="4"
+                  fill="#0B1020"
+                  stroke="#334155"
+                />
+                <circle cx="302" cy="243" r="3" fill="#60A5FA" />
+                <text x="311" y="246" fill="#CBD5E1" font-family="sans-serif" font-size="9.5">
+                  Normal KPI Window
+                </text>
+                <rect
+                  x="290"
+                  y="264"
+                  width="142"
+                  height="26"
+                  rx="4"
+                  fill="#171530"
+                  stroke="#8B5CF6"
+                  stroke-opacity="0.7"
+                />
+                <circle cx="302" cy="277" r="3" fill="#A78BFA" />
+                <text
+                  x="311"
+                  y="280"
+                  fill="#F8FAFC"
+                  font-family="sans-serif"
+                  font-size="9.5"
+                  font-weight="600"
+                >
+                  Anomalous KPI Window
+                </text>
+                <text x="290" y="308" fill="#64748B" font-family="monospace" font-size="8.5">
+                  Retrospective detection
+                </text>
+
+                <!-- Compact Performance Area: Random Forest Test Results -->
+                <path
+                  d="M446 258 H464"
+                  stroke="#334155"
+                  stroke-width="1.5"
+                  stroke-dasharray="3 2"
+                />
+                <rect
+                  x="464"
+                  y="192"
+                  width="150"
+                  height="132"
+                  rx="8"
+                  fill="#0B1020"
+                  stroke="#334155"
+                />
+                <text
+                  x="478"
+                  y="216"
+                  fill="#22D3EE"
+                  font-family="monospace"
+                  font-size="9.5"
+                  font-weight="700"
+                >
+                  RF TEST RESULTS
+                </text>
+                <line x1="478" y1="226" x2="600" y2="226" stroke="#1E293B" />
+                <text
+                  x="478"
+                  y="249"
+                  fill="#60A5FA"
+                  font-family="monospace"
+                  font-size="12.5"
+                  font-weight="700"
+                >
+                  F1: 0.9577
+                </text>
+                <text
+                  x="478"
+                  y="274"
+                  fill="#E2E8F0"
+                  font-family="monospace"
+                  font-size="11"
+                  font-weight="600"
+                >
+                  Precision: 1.00
+                </text>
+                <text
+                  x="478"
+                  y="297"
+                  fill="#E2E8F0"
+                  font-family="monospace"
+                  font-size="11"
+                  font-weight="600"
+                >
+                  Recall: 0.9189
+                </text>
+              </svg>
             </div>
 
             <div class="project-top-row">
@@ -1097,18 +1388,282 @@
           <!-- Project 3: Disease Outbreak Prediction & Surge Analysis -->
           <article class="project-card surface-card fade-element" id="project-disease-outbreak">
             <div class="project-preview">
-              <picture>
-                <source srcset="/assets/disease-heatmap.webp" type="image/webp" />
-                <img
-                  class="project-preview-img"
-                  src="/assets/disease-heatmap.png"
-                  alt="Correlation matrix of disease case predictors with climate telemetry"
-                  width="1200"
-                  height="1050"
-                  loading="lazy"
-                  decoding="async"
+              <svg
+                class="project-preview-svg"
+                viewBox="0 0 640 360"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Dual-track epidemiological ML architecture diagram for Disease Outbreak Prediction and Surge Analysis"
+              >
+                <rect width="640" height="360" fill="#080B14" />
+                <path
+                  d="M0 72 H640 M0 144 H640 M0 216 H640 M0 288 H640 M128 0 V360 M256 0 V360 M384 0 V360 M512 0 V360"
+                  stroke="#1E293B"
+                  stroke-opacity="0.45"
                 />
-              </picture>
+
+                <!-- Stage 1: Epidemiological & Climate Input -->
+                <rect
+                  x="24"
+                  y="34"
+                  width="174"
+                  height="126"
+                  rx="8"
+                  fill="#0F131B"
+                  stroke="#334155"
+                />
+                <text
+                  x="38"
+                  y="57"
+                  fill="#60A5FA"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                >
+                  01. DATA INPUT
+                </text>
+                <text
+                  x="38"
+                  y="81"
+                  fill="#E2E8F0"
+                  font-family="sans-serif"
+                  font-size="10.5"
+                  font-weight="600"
+                >
+                  8,970 district reports
+                </text>
+                <text x="38" y="102" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  Climate telemetry
+                </text>
+                <text x="38" y="120" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  Spatial &amp; seasonal features
+                </text>
+                <text x="38" y="140" fill="#64748B" font-family="monospace" font-size="8.5">
+                  Indian district series
+                </text>
+
+                <!-- Flow 1 -> 2 -->
+                <path d="M111 160 V190" stroke="#3B82F6" stroke-width="2" />
+                <polygon points="107,186 111,192 115,186" fill="#3B82F6" />
+
+                <!-- Stage 2: Temporal Splits -->
+                <rect
+                  x="24"
+                  y="192"
+                  width="174"
+                  height="134"
+                  rx="8"
+                  fill="#0F131B"
+                  stroke="#3B82F6"
+                />
+                <text
+                  x="38"
+                  y="215"
+                  fill="#60A5FA"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                >
+                  02. TEMPORAL SPLITS
+                </text>
+                <text x="38" y="239" fill="#E2E8F0" font-family="monospace" font-size="10">
+                  Train: 2009–2017
+                </text>
+                <text x="38" y="259" fill="#BFDBFE" font-family="monospace" font-size="10">
+                  Test: 2018–2019
+                </text>
+                <text x="38" y="279" fill="#A5B4FC" font-family="monospace" font-size="10">
+                  Stress: 2020–2022
+                </text>
+                <text x="38" y="305" fill="#64748B" font-family="sans-serif" font-size="9">
+                  Leakage-free ordering
+                </text>
+
+                <!-- Branching Paths 2 -> 3A & 3B -->
+                <path d="M198 259 H216 V97 H234" stroke="#60A5FA" stroke-width="1.75" />
+                <polygon points="230,93 236,97 230,101" fill="#60A5FA" />
+                <path d="M198 259 H234" stroke="#8B5CF6" stroke-width="1.75" />
+                <polygon points="230,255 236,259 230,263" fill="#8B5CF6" />
+
+                <!-- Track A: Case Regression -->
+                <rect
+                  x="236"
+                  y="34"
+                  width="196"
+                  height="126"
+                  rx="8"
+                  fill="#111622"
+                  stroke="#60A5FA"
+                />
+                <text
+                  x="250"
+                  y="57"
+                  fill="#F8FAFC"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                >
+                  03A. CASE REGRESSION
+                </text>
+                <text
+                  x="250"
+                  y="81"
+                  fill="#60A5FA"
+                  font-family="sans-serif"
+                  font-size="10.5"
+                  font-weight="600"
+                >
+                  Random Forest Model
+                </text>
+                <text x="250" y="102" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  Continuous case count
+                </text>
+                <text x="250" y="120" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  Caret &amp; K-Means pipeline
+                </text>
+                <text x="250" y="140" fill="#64748B" font-family="monospace" font-size="8.5">
+                  Task 1 · R modelling
+                </text>
+
+                <!-- Flow 3A -> 4A -->
+                <path d="M432 97 H458" stroke="#60A5FA" stroke-width="2" />
+                <polygon points="454,93 460,97 454,101" fill="#60A5FA" />
+
+                <!-- Output A: Regression Results -->
+                <rect
+                  x="460"
+                  y="34"
+                  width="156"
+                  height="126"
+                  rx="8"
+                  fill="#0B1020"
+                  stroke="#334155"
+                />
+                <text
+                  x="474"
+                  y="57"
+                  fill="#60A5FA"
+                  font-family="monospace"
+                  font-size="9.5"
+                  font-weight="700"
+                >
+                  REGRESSION OUTPUT
+                </text>
+                <line x1="474" y1="68" x2="602" y2="68" stroke="#1E293B" />
+                <text
+                  x="474"
+                  y="92"
+                  fill="#60A5FA"
+                  font-family="monospace"
+                  font-size="13"
+                  font-weight="700"
+                >
+                  RMSE: 0.95
+                </text>
+                <text
+                  x="474"
+                  y="116"
+                  fill="#E2E8F0"
+                  font-family="monospace"
+                  font-size="11"
+                  font-weight="600"
+                >
+                  R&sup2;: 0.18
+                </text>
+                <text x="474" y="136" fill="#94A3B8" font-family="sans-serif" font-size="9.5">
+                  vs 0.00 baseline
+                </text>
+
+                <!-- Track B: Surge Classification -->
+                <rect
+                  x="236"
+                  y="192"
+                  width="196"
+                  height="134"
+                  rx="8"
+                  fill="#111622"
+                  stroke="#8B5CF6"
+                />
+                <text
+                  x="250"
+                  y="215"
+                  fill="#F8FAFC"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                >
+                  03B. SURGE CLASSIFIER
+                </text>
+                <text
+                  x="250"
+                  y="239"
+                  fill="#A78BFA"
+                  font-family="sans-serif"
+                  font-size="10.5"
+                  font-weight="600"
+                >
+                  Logistic Regression
+                </text>
+                <text x="250" y="260" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  Binary surge identification
+                </text>
+                <text x="250" y="278" fill="#94A3B8" font-family="sans-serif" font-size="10">
+                  Climate anomaly signals
+                </text>
+                <text x="250" y="305" fill="#64748B" font-family="monospace" font-size="8.5">
+                  Task 2 · Surge detection
+                </text>
+
+                <!-- Flow 3B -> 4B -->
+                <path d="M432 259 H458" stroke="#8B5CF6" stroke-width="2" />
+                <polygon points="454,255 460,259 454,263" fill="#8B5CF6" />
+
+                <!-- Output B: Surge Results -->
+                <rect
+                  x="460"
+                  y="192"
+                  width="156"
+                  height="134"
+                  rx="8"
+                  fill="#0B1020"
+                  stroke="#334155"
+                />
+                <text
+                  x="474"
+                  y="215"
+                  fill="#A78BFA"
+                  font-family="monospace"
+                  font-size="9.5"
+                  font-weight="700"
+                >
+                  SURGE OUTPUT
+                </text>
+                <line x1="474" y1="226" x2="602" y2="226" stroke="#1E293B" />
+                <text
+                  x="474"
+                  y="252"
+                  fill="#A78BFA"
+                  font-family="monospace"
+                  font-size="12.5"
+                  font-weight="700"
+                >
+                  PR-AUC: 0.44
+                </text>
+                <text
+                  x="474"
+                  y="276"
+                  fill="#E2E8F0"
+                  font-family="sans-serif"
+                  font-size="10"
+                  font-weight="600"
+                >
+                  vs 0.22 baseline
+                </text>
+                <text x="474" y="305" fill="#64748B" font-family="monospace" font-size="8.5">
+                  2x baseline lift
+                </text>
+              </svg>
             </div>
 
             <div class="project-top-row">
