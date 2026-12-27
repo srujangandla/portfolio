@@ -9,38 +9,70 @@ import {
  * Verified technical breakdowns sourced strictly from documented project facts.
  */
 const PROJECT_DETAILS = {
-  'network-telemetry': {
-    category: 'Telecom ML & Telemetry',
-    title: 'Network Service Availability Prediction',
+  'har-anomaly': {
+    category: 'Deep Learning & Wearables',
+    title: 'Real-Time Human Activity Recognition & Anomaly Detection',
     sections: [
       {
         heading: 'Architecture',
         items: [
-          'Input pipeline processes 32,000 multi-dimensional RAN KPI trace windows covering physical-layer signals (RSRP, UL_SNR, UL_BLER).',
-          'Feature layer computes 110 statistical KPI descriptors across signal quality and block error distributions.',
-          'Classification stage uses a class-weighted Random Forest ensemble calibrated with strict anti-leakage safeguards.'
+          '1D-CNN Activity Classifier (PAMAP2): classifies 12 physical activity classes from multi-sensor wearable accelerometer and gyroscope data.',
+          'Conv-Autoencoder Anomaly Detector (SisFall): trained exclusively on normal movement to flag abnormal motion patterns.',
+          'Interactive Streamlit dashboard replaying wearable sensor streams window-by-window for real-time inference.'
         ]
       },
       {
         heading: 'Methodology',
         items: [
-          'Enforced strict split isolation before scaling and feature selection to prevent future or target leakage.',
-          'Applied class weighting to handle rare degradation events without synthetic oversampling artifacts.',
-          'Evaluated feature attribution using Random Forest feature importance plots and SHAP inspection.'
+          'Decoupled dual architecture respecting dataset-specific sampling dynamics across PAMAP2 and SisFall.',
+          'Subject-holdout validation and wearable sensor window preprocessing to keep evaluation leakage-free.',
+          'Deep-learning model evaluation covering classification metrics, ROC-AUC, and per-window inference latency.'
         ]
       },
       {
         heading: 'Results',
         items: [
-          'F1 Score: 0.9577 on 32,000 held-out trace windows.',
-          'Recall: 0.9189 for identifying service availability degradation early.'
+          'PAMAP2 1D-CNN: 91.09% accuracy, 91.23% weighted F1, 1.72 ms/window inference latency.',
+          'SisFall Conv-Autoencoder: 91.10% accuracy and 0.8723 ROC-AUC.'
         ]
       },
       {
         heading: 'Technical Challenges',
         items: [
-          'Preventing window overlap and normalization leakage across correlated radio-layer telemetry series.',
-          'Balancing high recall on minority degradation windows against false-positive alert fatigue.'
+          'Handling sensor distribution differences between periodic daily activities (PAMAP2) and abnormal fall dynamics (SisFall).',
+          'Maintaining low-latency window-by-window inference while enforcing strict subject-holdout splits.'
+        ]
+      }
+    ]
+  },
+  'network-telemetry': {
+    category: 'Telecom ML & Retrospective Classification',
+    title: 'Network Service Availability Prediction',
+    sections: [
+      {
+        heading: 'Architecture',
+        items: [
+          'Three-member team project performing retrospective anomaly classification across 32,000 telecom KPI telemetry trace windows under severe class imbalance (3.86% anomalous).',
+          'Transforms 18 original KPIs into 110 engineered statistical features while excluding leaky text fields.'
+        ]
+      },
+      {
+        heading: 'Methodology',
+        items: [
+          'Stratified 70/15/15 train/validation/test split preserving the 3.86% anomalous class ratio.',
+          'Compared class-weighted Random Forest directly against majority-class and Logistic Regression baselines.'
+        ]
+      },
+      {
+        heading: 'Test Results (Random Forest)',
+        items: ['F1 Score: 0.9577 on the held-out test split.', 'Precision: 1.00 | Recall: 0.9189.']
+      },
+      {
+        heading: 'Personal Contributions',
+        items: [
+          'Feature engineering and development of all 110 KPI features.',
+          'Model training, baseline comparisons, and test-set evaluation.',
+          'Research paper preparation and technical documentation.'
         ]
       }
     ]
@@ -52,98 +84,62 @@ const PROJECT_DETAILS = {
       {
         heading: 'Architecture',
         items: [
-          'Dual-track modeling pipeline in R combining Random Forest regression for case volume and a logistic classifier for outbreak surges.',
-          'Integrates climate telemetry and historical epidemiological records across 8,970 Indian district reports.'
+          'Epidemiological machine-learning pipeline analysing 8,970 Indian district outbreak reports alongside climate telemetry.',
+          'Two distinct modelling tasks: Random Forest regression for disease case count prediction and Logistic Regression for outbreak surge classification.'
         ]
       },
       {
         heading: 'Methodology',
         items: [
-          'Leakage-free temporal splits: trained on 2009–2017, tested on 2018–2019, and stress-tested on 2020–2022.',
-          'Compared regression and surge classifier performance directly against zero-skill baselines.'
+          'Strict temporal validation: trained on 2009–2017, tested on 2018–2019, and stress-tested on 2020–2022.',
+          'Evaluated both modelling tasks against baseline benchmarks to verify genuine predictive signal.'
         ]
       },
       {
         heading: 'Results',
         items: [
-          'Regression RMSE: 0.95 (R² 0.18 vs 0.00 baseline).',
-          'Surge classification PR-AUC: 0.44 vs 0.22 baseline.'
+          'Case Count Regression (Random Forest): RMSE 0.95, R² 0.18 versus 0.00 baseline.',
+          'Surge Classification (Logistic Regression): Surge PR-AUC 0.44 versus 0.22 baseline.'
         ]
       },
       {
         heading: 'Technical Challenges',
         items: [
-          'Handling non-stationary reporting regimes and distribution shifts during the 2020–2022 stress period.',
-          'Maintaining temporal ordering across multi-year climate predictors without look-ahead bias.'
-        ]
-      }
-    ]
-  },
-  'har-anomaly': {
-    category: 'Deep Learning & Wearables',
-    title: 'Real-Time Human Activity Recognition & Anomaly Detection',
-    sections: [
-      {
-        heading: 'Architecture',
-        items: [
-          'PAMAP2 Activity Pipeline: 1D-CNN classifying 12 physical activities across 3 IMUs (chest, wrist, ankle) sampled at 100 Hz.',
-          'SisFall Fall Detection Pipeline: hybrid Supervised 1D-CNN + Unsupervised Convolutional Autoencoder (trained strictly on ADL) combined via score fusion (w_cnn = 0.85, tau = 0.59).',
-          'Streamlit dashboard replaying sensor waveforms window-by-window with live confidence and anomaly tracking.'
-        ]
-      },
-      {
-        heading: 'Methodology',
-        items: [
-          'Zero cross-dataset transfer claims: each dataset runs its own scaling (StandardScaler fit on train only) and model pipeline.',
-          'Subject-holdout validation: Subject 107 held out on PAMAP2 (4,636 windows); 8 unseen subjects in SisFall Testing (20,782 windows), thresholds tuned strictly on held-out validation subjects (SA22, SA23, SE12, SE13).',
-          'Verified split isolation and streaming logic with automated pytest suites.'
-        ]
-      },
-      {
-        heading: 'Results',
-        items: [
-          'PAMAP2 (Subject 107): 91.09% accuracy, 91.23% weighted F1, 1.72 ms CPU inference latency per window.',
-          'SisFall (8 unseen test subjects): 91.10% accuracy, 0.6137 F1, 0.8723 ROC-AUC — eliminating over 60% of false alarms vs standalone CNN or hard-OR ensemble.'
-        ]
-      },
-      {
-        heading: 'Technical Challenges',
-        items: [
-          'Resolving severe distribution shift between 100 Hz periodic multi-IMU activities and 200 Hz high-impulse waist-sensor falls.',
-          'Eliminating threshold-tuning data leakage present in naive random splits.'
+          'Handling non-stationary reporting patterns across the 2020–2022 temporal stress-test window.',
+          'Preventing look-ahead leakage across multi-year climate and outbreak series.'
         ]
       }
     ]
   },
   bunkride: {
-    category: 'Full-Stack & WebSockets',
+    category: 'Full-Stack & Real-Time Systems',
     title: 'BunkRide – Full-Stack Ride Booking Platform',
     sections: [
       {
         heading: 'Architecture',
         items: [
-          'MERN stack web application built with React frontend, Node.js/Express REST API, and MongoDB persistence.',
-          'Bi-directional Socket.IO event channels stream live driver coordinates and ride state updates.'
+          'MERN full-stack web application built with React, Node.js, Express, and MongoDB.',
+          'Bi-directional Socket.IO channels power real-time ride requests, acceptance, and live location tracking.'
         ]
       },
       {
         heading: 'Methodology',
         items: [
-          'Implemented JWT-based authentication and role separation between Rider and Driver accounts.',
-          'Integrated Google Maps API for interactive route rendering and live trip visualization.'
+          'Implemented JWT authentication with Rider and Driver role separation and role-based routing.',
+          'Integrated Google Maps API for live route rendering between pickup and destination.'
         ]
       },
       {
-        heading: 'Results',
+        heading: 'Features Delivered',
         items: [
-          'End-to-end ride booking, cancellation lifecycle, and real-time location tracking between riders and drivers.'
+          'End-to-end ride booking, cancellation workflow, real-time rider-driver communication, and live GPS tracking.'
         ]
       },
       {
         heading: 'Technical Challenges',
         items: [
-          'Keeping ride status synchronized reliably across disconnected or reconnecting WebSocket clients.',
-          'Enforcing role-protected endpoints and socket room isolation per active trip.'
+          'Synchronizing real-time Socket.IO ride state across concurrent Rider and Driver clients.',
+          'Enforcing role-protected API routes and authenticated WebSocket event handling.'
         ]
       }
     ]

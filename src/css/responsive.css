@@ -126,18 +126,7 @@
 
 @media (min-width: 1024px) {
   .skills-grid {
-    grid-template-columns: repeat(6, 1fr);
-  }
-
-  .skills-grid .skill-panel:nth-child(1),
-  .skills-grid .skill-panel:nth-child(2) {
-    grid-column: span 3;
-  }
-
-  .skills-grid .skill-panel:nth-child(3),
-  .skills-grid .skill-panel:nth-child(4),
-  .skills-grid .skill-panel:nth-child(5) {
-    grid-column: span 2;
+    gap: 1.1rem 1.35rem;
   }
 }
 
