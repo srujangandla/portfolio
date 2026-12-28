@@ -10,137 +10,237 @@ import {
  */
 const PROJECT_DETAILS = {
   'har-anomaly': {
-    category: 'Deep Learning & Wearables',
+    category: '01 · Deep Learning & Wearables',
     title: 'Real-Time Human Activity Recognition & Anomaly Detection',
     sections: [
       {
-        heading: 'Architecture',
+        heading: '1. Overview',
         items: [
-          '1D-CNN Activity Classifier (PAMAP2): classifies 12 physical activity classes from multi-sensor wearable accelerometer and gyroscope data.',
-          'Conv-Autoencoder Anomaly Detector (SisFall): trained exclusively on normal movement to flag abnormal motion patterns.',
-          'Interactive Streamlit dashboard replaying wearable sensor streams window-by-window for real-time inference.'
+          'Dual-model deep-learning system for classifying human physical activities and detecting abnormal movements from wearable accelerometer and gyroscope streams.'
         ]
       },
       {
-        heading: 'Methodology',
+        heading: '2. Problem Definition',
         items: [
-          'Decoupled dual architecture respecting dataset-specific sampling dynamics across PAMAP2 and SisFall.',
-          'Subject-holdout validation and wearable sensor window preprocessing to keep evaluation leakage-free.',
-          'Deep-learning model evaluation covering classification metrics, ROC-AUC, and per-window inference latency.'
+          'Periodic daily activities (PAMAP2) and high-impulse fall dynamics (SisFall) differ in sensor placement, sampling rate, and physical behaviour, requiring separate pipelines and evaluations.'
         ]
       },
       {
-        heading: 'Results',
+        heading: '3. System Architecture',
         items: [
-          'PAMAP2 1D-CNN: 91.09% accuracy, 91.23% weighted F1, 1.72 ms/window inference latency.',
-          'SisFall Conv-Autoencoder: 91.10% accuracy and 0.8723 ROC-AUC.'
+          'PAMAP2 Pipeline: Sensor Streams → Preprocessing → 1D-CNN → 12-Class Activity Classification.',
+          'SisFall Pipeline: Sensor Streams → Preprocessing → Conv-Autoencoder → Reconstruction-Based Anomaly Score.'
         ]
       },
       {
-        heading: 'Technical Challenges',
+        heading: '4. Technical Implementation',
         items: [
-          'Handling sensor distribution differences between periodic daily activities (PAMAP2) and abnormal fall dynamics (SisFall).',
-          'Maintaining low-latency window-by-window inference while enforcing strict subject-holdout splits.'
+          'Trained the 1D-CNN on windowed PAMAP2 inertial signals and trained the Conv-Autoencoder strictly on normal movement in SisFall.',
+          'Evaluated window-by-window real-time replay through an interactive Streamlit dashboard.'
         ]
+      },
+      {
+        heading: '5. My Contributions',
+        items: [
+          'Designed the decoupled dual-model architecture, preprocessing & windowing pipelines, subject-holdout validation, and Streamlit inference dashboard.'
+        ]
+      },
+      {
+        heading: '6. Results and Evaluation',
+        items: [
+          'PAMAP2 (1D-CNN, 12 classes): 91.09% accuracy, 91.23% weighted F1, 1.72 ms/window inference latency.',
+          'SisFall (Conv-Autoencoder): 91.10% accuracy and 0.8723 ROC-AUC.'
+        ]
+      },
+      {
+        heading: '7. Limitations / Findings',
+        items: [
+          'PAMAP2 and SisFall represent separate evaluation tasks with distinct sensor configurations and are evaluated independently without cross-dataset transfer claims.'
+        ]
+      }
+    ],
+    technologies: ['Python', 'TensorFlow', 'Keras', 'NumPy', 'Pandas', 'Scikit-Learn', 'Streamlit'],
+    links: [
+      {
+        label: 'GitHub Repository',
+        href: 'https://github.com/srujangandla/human_activity_recognition',
+        primary: false
+      },
+      {
+        label: 'Live Streamlit Demo',
+        href: 'https://srujangandla-human-activity-recognition-appdashboard-svhvin.streamlit.app',
+        primary: true
       }
     ]
   },
   'network-telemetry': {
-    category: 'Telecom ML & Retrospective Classification',
+    category: '02 · Telecom ML · Team Project',
     title: 'Network Service Availability Prediction',
     sections: [
       {
-        heading: 'Architecture',
+        heading: '1. Overview',
         items: [
-          'Three-member team project performing retrospective anomaly classification across 32,000 telecom KPI telemetry trace windows under severe class imbalance (3.86% anomalous).',
-          'Transforms 18 original KPIs into 110 engineered statistical features while excluding leaky text fields.'
+          'Three-member team project performing retrospective anomaly classification on telecom KPI trace windows under severe class imbalance (3.86% anomalous).'
         ]
       },
       {
-        heading: 'Methodology',
+        heading: '2. Problem Definition',
         items: [
-          'Stratified 70/15/15 train/validation/test split preserving the 3.86% anomalous class ratio.',
-          'Compared class-weighted Random Forest directly against majority-class and Logistic Regression baselines.'
+          'Identifying anomalous telecom KPI trace windows retrospectively when only 3.86% of telemetry windows are anomalous and raw logs include leaky text fields.'
         ]
       },
       {
-        heading: 'Test Results (Random Forest)',
-        items: ['F1 Score: 0.9577 on the held-out test split.', 'Precision: 1.00 | Recall: 0.9189.']
+        heading: '3. System Architecture',
+        items: [
+          'Telemetry Data (32,000 windows, 18 KPIs) → Data Cleaning → 110 Feature Engineering → Class Imbalance Handling → Random Forest → Retrospective Evaluation.'
+        ]
       },
       {
-        heading: 'Personal Contributions',
+        heading: '4. Technical Implementation',
         items: [
-          'Feature engineering and development of all 110 KPI features.',
-          'Model training, baseline comparisons, and test-set evaluation.',
-          'Research paper preparation and technical documentation.'
+          'Excluded leaky text fields, engineered 110 statistical and network-context KPI features, and used a stratified 70/15/15 split.',
+          'Compared a class-weighted Random Forest against majority-class and Logistic Regression baselines.'
         ]
+      },
+      {
+        heading: '5. My Contributions',
+        items: [
+          'Feature engineering (110 features), model training and baseline evaluation, and research paper / technical documentation.'
+        ]
+      },
+      {
+        heading: '6. Results and Evaluation',
+        items: [
+          'Random Forest test results: F1 0.9577, Precision 1.00, Recall 0.9189 on held-out trace windows.'
+        ]
+      },
+      {
+        heading: '7. Limitations / Findings',
+        items: [
+          'Evaluated as retrospective anomaly classification on recorded trace windows rather than real-time outage forecasting.'
+        ]
+      }
+    ],
+    technologies: ['Python', 'Scikit-Learn', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Jupyter'],
+    links: [
+      {
+        label: 'GitHub Repository',
+        href: 'https://github.com/srujangandla/network-service-availability-prediction',
+        primary: false
       }
     ]
   },
   'disease-outbreak': {
-    category: 'Epidemiological ML',
+    category: '03 · Epidemiological ML',
     title: 'Disease Outbreak Prediction & Surge Analysis',
     sections: [
       {
-        heading: 'Architecture',
+        heading: '1. Overview',
         items: [
-          'Epidemiological machine-learning pipeline analysing 8,970 Indian district outbreak reports alongside climate telemetry.',
-          'Two distinct modelling tasks: Random Forest regression for disease case count prediction and Logistic Regression for outbreak surge classification.'
+          'Epidemiological machine-learning pipeline integrating 8,970 Indian district outbreak reports with climate data for case prediction and surge classification.'
         ]
       },
       {
-        heading: 'Methodology',
+        heading: '2. Problem Definition',
         items: [
-          'Strict temporal validation: trained on 2009–2017, tested on 2018–2019, and stress-tested on 2020–2022.',
-          'Evaluated both modelling tasks against baseline benchmarks to verify genuine predictive signal.'
+          'Modelling district disease case counts and identifying outbreak surges across shifting multi-year epidemiological and climate conditions without temporal leakage.'
         ]
       },
       {
-        heading: 'Results',
+        heading: '3. System Architecture',
+        items: [
+          'Outbreak Reports + Climate Data → Preprocessing → Temporal Dataset Split → Random Forest Regression / Logistic Surge Classification → Evaluation.'
+        ]
+      },
+      {
+        heading: '4. Technical Implementation',
+        items: [
+          'Enforced strict temporal validation: Train (2009–2017), Test (2018–2019), and Stress Test (2020–2022).',
+          'Built separate Random Forest regression and Logistic Regression surge classification pipelines in R.'
+        ]
+      },
+      {
+        heading: '5. My Contributions',
+        items: [
+          'End-to-end R data preparation, temporal split design, regression & classification modelling, and baseline benchmarking.'
+        ]
+      },
+      {
+        heading: '6. Results and Evaluation',
         items: [
           'Case Count Regression (Random Forest): RMSE 0.95, R² 0.18 versus 0.00 baseline.',
           'Surge Classification (Logistic Regression): Surge PR-AUC 0.44 versus 0.22 baseline.'
         ]
       },
       {
-        heading: 'Technical Challenges',
+        heading: '7. Limitations / Findings',
         items: [
-          'Handling non-stationary reporting patterns across the 2020–2022 temporal stress-test window.',
-          'Preventing look-ahead leakage across multi-year climate and outbreak series.'
+          'Reporting patterns shift noticeably during the 2020–2022 stress-test period, underscoring the importance of strict temporal holdout evaluation.'
         ]
+      }
+    ],
+    technologies: ['R', 'Random Forest', 'Logistic Regression', 'K-Means', 'Caret', 'ggplot2'],
+    links: [
+      {
+        label: 'GitHub Repository',
+        href: 'https://github.com/srujangandla/Disease-Outbreak-Prediction-and-Surge-Analysis',
+        primary: false
       }
     ]
   },
   bunkride: {
-    category: 'Full-Stack & Real-Time Systems',
+    category: '04 · Full-Stack & Real-Time Systems',
     title: 'BunkRide – Full-Stack Ride Booking Platform',
     sections: [
       {
-        heading: 'Architecture',
+        heading: '1. Overview',
         items: [
-          'MERN full-stack web application built with React, Node.js, Express, and MongoDB.',
-          'Bi-directional Socket.IO channels power real-time ride requests, acceptance, and live location tracking.'
+          'Full-stack MERN ride-booking application enabling real-time communication and live tracking between riders and drivers.'
         ]
       },
       {
-        heading: 'Methodology',
+        heading: '2. Problem Definition',
         items: [
-          'Implemented JWT authentication with Rider and Driver role separation and role-based routing.',
-          'Integrated Google Maps API for live route rendering between pickup and destination.'
+          'Coordinating authenticated rider and driver workflows with real-time ride request acceptance, live location updates, and route visualisation.'
         ]
       },
       {
-        heading: 'Features Delivered',
+        heading: '3. System Architecture',
         items: [
-          'End-to-end ride booking, cancellation workflow, real-time rider-driver communication, and live GPS tracking.'
+          'Rider & Driver React Clients ↔ Node.js / Express + JWT Auth + Socket.IO Server ↔ MongoDB & Google Maps API.'
         ]
       },
       {
-        heading: 'Technical Challenges',
+        heading: '4. Technical Implementation',
         items: [
-          'Synchronizing real-time Socket.IO ride state across concurrent Rider and Driver clients.',
-          'Enforcing role-protected API routes and authenticated WebSocket event handling.'
+          'Implemented JWT authentication, Rider and Driver role-based routing, Socket.IO ride requests/acceptance, live GPS updates, and Google Maps routing.'
         ]
+      },
+      {
+        heading: '5. My Contributions',
+        items: [
+          'Full-stack architecture, REST APIs, Socket.IO event synchronization, JWT role-based routing, and Google Maps route integration.'
+        ]
+      },
+      {
+        heading: '6. Results and Evaluation',
+        items: [
+          'Working end-to-end ride booking, cancellation lifecycle, role-based Rider/Driver views, and live location tracking.'
+        ]
+      },
+      {
+        heading: '7. Limitations / Findings',
+        items: [
+          'Socket room isolation and role-protected API checks are required to keep concurrent rider and driver trip states consistent.'
+        ]
+      }
+    ],
+    technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'JWT', 'Google Maps API'],
+    links: [
+      {
+        label: 'GitHub Repository',
+        href: 'https://github.com/srujangandla/bunkride',
+        primary: false
       }
     ]
   }
@@ -311,6 +411,50 @@ export function initInteractions() {
         block.appendChild(list);
         modalBody.appendChild(block);
       });
+
+      if (Array.isArray(data.technologies) && data.technologies.length > 0) {
+        const techBlock = document.createElement('div');
+        techBlock.className = 'modal-block';
+
+        const techHeading = document.createElement('h4');
+        techHeading.textContent = '8. Technologies';
+        techBlock.appendChild(techHeading);
+
+        const pillList = document.createElement('ul');
+        pillList.className = 'modal-tech-pills';
+        data.technologies.forEach((tech) => {
+          const li = document.createElement('li');
+          li.textContent = tech;
+          pillList.appendChild(li);
+        });
+        techBlock.appendChild(pillList);
+        modalBody.appendChild(techBlock);
+      }
+
+      if (Array.isArray(data.links) && data.links.length > 0) {
+        const linkBlock = document.createElement('div');
+        linkBlock.className = 'modal-block';
+
+        const linkHeading = document.createElement('h4');
+        linkHeading.textContent = '9. Repository & Demo';
+        linkBlock.appendChild(linkHeading);
+
+        const actions = document.createElement('div');
+        actions.className = 'modal-actions';
+        data.links.forEach((linkItem) => {
+          const anchor = document.createElement('a');
+          anchor.href = linkItem.href;
+          anchor.target = '_blank';
+          anchor.rel = 'noopener noreferrer';
+          anchor.className = linkItem.primary
+            ? 'project-link-btn project-link-btn--primary'
+            : 'project-link-btn';
+          anchor.textContent = linkItem.label;
+          actions.appendChild(anchor);
+        });
+        linkBlock.appendChild(actions);
+        modalBody.appendChild(linkBlock);
+      }
 
       modal.removeAttribute('hidden');
       document.body.classList.add('modal-open');

@@ -196,10 +196,8 @@
               </h1>
 
               <p class="hero-subtitle hero-stagger-3">
-                I'm an AI &amp; Data Science undergraduate interested in building practical machine
-                learning and deep learning systems. I work across data engineering, model
-                development, evaluation, and application deployment to turn real-world problems into
-                intelligent solutions.
+                I engineer machine learning pipelines, develop deep learning models, and build
+                applications that transform complex data into practical solutions.
               </p>
 
               <div class="hero-actions hero-stagger-4">
@@ -312,32 +310,214 @@
               </div>
             </div>
 
-            <!-- Right Column: Selected Engineering Metrics -->
-            <aside class="hero-metrics-panel hero-stagger-4" aria-label="Selected System Metrics">
-              <div class="metrics-panel-header">
-                <span class="metrics-panel-title">System Benchmarks</span>
-                <span class="metrics-panel-badge">Leakage-Free Splits</span>
-              </div>
+            <!-- Right Column: Abstract Cosmic Orbital Visual -->
+            <div class="hero-orbital-stage hero-stagger-4" aria-hidden="true">
+              <div class="orbital-nebula"></div>
+              <svg
+                class="orbital-svg"
+                viewBox="0 0 480 480"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <!-- Central Planet / Celestial Sphere -->
+                  <radialGradient id="planetBodyGrad" cx="34%" cy="30%" r="68%">
+                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.45" />
+                    <stop offset="24%" stop-color="#1e3a6e" stop-opacity="0.92" />
+                    <stop offset="58%" stop-color="#0d152a" stop-opacity="0.98" />
+                    <stop offset="86%" stop-color="#070a14" stop-opacity="1" />
+                    <stop offset="100%" stop-color="#05070e" stop-opacity="1" />
+                  </radialGradient>
 
-              <div class="hero-stat-strip">
-                <div class="stat-card">
-                  <span class="stat-number stat-number--accent">91.09%</span>
-                  <span class="stat-label">PAMAP2 Activity Classification Accuracy</span>
-                </div>
-                <div class="stat-card">
-                  <span class="stat-number">32,000</span>
-                  <span class="stat-label">Telecom KPI Trace Windows</span>
-                </div>
-                <div class="stat-card">
-                  <span class="stat-number stat-number--accent">8,970</span>
-                  <span class="stat-label">District Outbreak Reports</span>
-                </div>
-                <div class="stat-card">
-                  <span class="stat-number">4</span>
-                  <span class="stat-label">Featured Engineering Projects</span>
-                </div>
-              </div>
-            </aside>
+                  <!-- Planet Crescent Rim Illumination -->
+                  <radialGradient id="planetRimGrad" cx="26%" cy="24%" r="76%">
+                    <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.55" />
+                    <stop offset="30%" stop-color="#60a5fa" stop-opacity="0.18" />
+                    <stop offset="62%" stop-color="#818cf8" stop-opacity="0.06" />
+                    <stop offset="100%" stop-color="#070a12" stop-opacity="0" />
+                  </radialGradient>
+
+                  <!-- Outer Atmospheric Corona -->
+                  <radialGradient id="planetCoronaGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="46%" stop-color="#60a5fa" stop-opacity="0.24" />
+                    <stop offset="68%" stop-color="#818cf8" stop-opacity="0.1" />
+                    <stop offset="100%" stop-color="#070a12" stop-opacity="0" />
+                  </radialGradient>
+
+                  <!-- Orbital Ring Gradients -->
+                  <linearGradient id="ringBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.72" />
+                    <stop offset="45%" stop-color="#60a5fa" stop-opacity="0.24" />
+                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0.06" />
+                  </linearGradient>
+
+                  <linearGradient id="ringVioletGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#a5b4fc" stop-opacity="0.55" />
+                    <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.04" />
+                  </linearGradient>
+
+                  <linearGradient id="ringCyanGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.06" />
+                    <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.48" />
+                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0.1" />
+                  </linearGradient>
+
+                  <!-- Clip paths to split back & front ring arcs around the sphere -->
+                  <clipPath id="frontArcClip">
+                    <rect x="0" y="240" width="480" height="240" />
+                  </clipPath>
+                  <clipPath id="backArcClip">
+                    <rect x="0" y="0" width="480" height="240" />
+                  </clipPath>
+
+                  <radialGradient id="nodeGlowBlue" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#e0f2fe" stop-opacity="1" />
+                    <stop offset="45%" stop-color="#60a5fa" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
+                  </radialGradient>
+
+                  <radialGradient id="nodeGlowViolet" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ede9fe" stop-opacity="0.95" />
+                    <stop offset="45%" stop-color="#818cf8" stop-opacity="0.65" />
+                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Distant Micro Stars -->
+                <g class="orbital-stars" opacity="0.75">
+                  <circle cx="74" cy="96" r="1.2" fill="#e2e8f0" opacity="0.6" />
+                  <circle cx="408" cy="84" r="1.4" fill="#93c5fd" opacity="0.7" />
+                  <circle cx="430" cy="330" r="1.1" fill="#e2e8f0" opacity="0.45" />
+                  <circle cx="58" cy="358" r="1.3" fill="#a5b4fc" opacity="0.55" />
+                  <circle cx="148" cy="48" r="0.9" fill="#e2e8f0" opacity="0.4" />
+                  <circle cx="352" cy="414" r="1.2" fill="#60a5fa" opacity="0.6" />
+                  <circle cx="96" cy="212" r="0.9" fill="#e2e8f0" opacity="0.35" />
+                  <circle cx="392" cy="196" r="1" fill="#c4b5fd" opacity="0.45" />
+                </g>
+
+                <!-- Outer Faint Inclined Orbit -->
+                <g class="orbital-ring-group orbital-ring-outer" transform="rotate(-24 240 240)">
+                  <ellipse
+                    cx="240"
+                    cy="240"
+                    rx="206"
+                    ry="74"
+                    stroke="url(#ringVioletGrad)"
+                    stroke-width="1"
+                    stroke-dasharray="3 6"
+                    opacity="0.55"
+                  />
+                </g>
+
+                <!-- Back Half of Primary & Secondary Rings (Behind Sphere) -->
+                <g clip-path="url(#backArcClip)">
+                  <g transform="rotate(-18 240 240)">
+                    <ellipse
+                      cx="240"
+                      cy="240"
+                      rx="178"
+                      ry="58"
+                      stroke="url(#ringBlueGrad)"
+                      stroke-width="1.25"
+                      opacity="0.42"
+                    />
+                  </g>
+                  <g transform="rotate(28 240 240)">
+                    <ellipse
+                      cx="240"
+                      cy="240"
+                      rx="146"
+                      ry="44"
+                      stroke="url(#ringCyanGrad)"
+                      stroke-width="1"
+                      opacity="0.34"
+                    />
+                  </g>
+                </g>
+
+                <!-- Atmospheric Corona Behind Sphere -->
+                <circle
+                  class="orbital-sphere-glow"
+                  cx="240"
+                  cy="240"
+                  r="118"
+                  fill="url(#planetCoronaGrad)"
+                />
+
+                <!-- Central Celestial Sphere -->
+                <g class="orbital-sphere">
+                  <circle cx="240" cy="240" r="76" fill="url(#planetBodyGrad)" />
+                  <circle cx="240" cy="240" r="76" fill="url(#planetRimGrad)" />
+                  <circle
+                    cx="240"
+                    cy="240"
+                    r="75.5"
+                    stroke="rgba(147, 197, 253, 0.24)"
+                    stroke-width="1"
+                  />
+                </g>
+
+                <!-- Front Half of Primary & Secondary Rings (In Front of Sphere) -->
+                <g clip-path="url(#frontArcClip)">
+                  <g transform="rotate(-18 240 240)">
+                    <ellipse
+                      cx="240"
+                      cy="240"
+                      rx="178"
+                      ry="58"
+                      stroke="url(#ringBlueGrad)"
+                      stroke-width="1.4"
+                      opacity="0.88"
+                    />
+                  </g>
+                  <g transform="rotate(28 240 240)">
+                    <ellipse
+                      cx="240"
+                      cy="240"
+                      rx="146"
+                      ry="44"
+                      stroke="url(#ringCyanGrad)"
+                      stroke-width="1.15"
+                      opacity="0.72"
+                    />
+                  </g>
+                </g>
+
+                <!-- Subtle Equatorial Halo Ring -->
+                <g class="orbital-ring-group orbital-ring-inner">
+                  <circle
+                    cx="240"
+                    cy="240"
+                    r="112"
+                    stroke="rgba(96, 165, 250, 0.14)"
+                    stroke-width="0.9"
+                    stroke-dasharray="2 8"
+                  />
+                </g>
+
+                <!-- Orbiting Luminous Satellites / Nodes -->
+                <g class="orbital-ring-group orbital-ring-sat-1">
+                  <circle cx="394" cy="192" r="10" fill="url(#nodeGlowBlue)" />
+                  <circle cx="394" cy="192" r="2.6" fill="#e0f2fe" />
+                </g>
+
+                <g class="orbital-ring-group orbital-ring-sat-2">
+                  <circle cx="118" cy="306" r="9" fill="url(#nodeGlowViolet)" />
+                  <circle cx="118" cy="306" r="2.2" fill="#ede9fe" />
+                </g>
+
+                <!-- Floating Cosmic Particles -->
+                <g class="orbital-particles">
+                  <circle class="orbital-particle p1" cx="104" cy="138" r="2.2" fill="#93c5fd" />
+                  <circle class="orbital-particle p2" cx="378" cy="126" r="1.8" fill="#a5b4fc" />
+                  <circle class="orbital-particle p3" cx="396" cy="298" r="2.4" fill="#38bdf8" />
+                  <circle class="orbital-particle p4" cx="136" cy="378" r="1.9" fill="#60a5fa" />
+                  <circle class="orbital-particle p5" cx="256" cy="76" r="1.6" fill="#c4b5fd" />
+                  <circle class="orbital-particle p6" cx="218" cy="404" r="2" fill="#93c5fd" />
+                </g>
+              </svg>
+            </div>
           </div>
         </div>
       </section>
@@ -353,12 +533,11 @@
         <div class="about-editorial-grid">
           <div class="about-story-card surface-card fade-element">
             <p class="about-lead">
-              I'm a B.E. Artificial Intelligence &amp; Data Science student at Chaitanya Bharathi
-              Institute of Technology (CBIT), Hyderabad. I'm interested in building practical AI
-              solutions through machine learning, deep learning, predictive analytics, and software
-              engineering. My approach focuses on understanding data, engineering meaningful
-              features, evaluating models rigorously, and translating technical ideas into usable
-              applications.
+              I'm pursuing a B.E. in AI &amp; Data Science at Chaitanya Bharathi Institute of
+              Technology (CBIT), Hyderabad, focused on practical machine learning engineering. I
+              work across data cleaning, feature engineering, model training, leakage-free
+              validation, and building clean applications that make ML systems usable on real-world
+              problems.
             </p>
 
             <div class="about-meta-grid">
@@ -797,88 +976,80 @@
               </svg>
             </div>
 
-            <div class="project-top-row">
-              <span class="project-label">Deep Learning &amp; Wearables</span>
-            </div>
-            <h3>Real-Time Human Activity Recognition &amp; Anomaly Detection</h3>
-
-            <div class="project-kpi-strip" aria-label="Key evaluation metrics">
-              <div class="project-kpi-item">
-                <span class="project-kpi-value">91.09% Acc</span>
-                <span class="project-kpi-label">PAMAP2 1D-CNN · 91.23% F1 · 1.72 ms</span>
+            <div class="project-body">
+              <div class="project-top-row">
+                <span class="project-label">01 &middot; Deep Learning &amp; Wearables</span>
               </div>
-              <div class="project-kpi-item">
-                <span class="project-kpi-value">0.8723 AUC</span>
-                <span class="project-kpi-label">SisFall Autoencoder · 91.10% Acc</span>
+              <h3>Real-Time Human Activity Recognition &amp; Anomaly Detection</h3>
+
+              <div class="project-kpi-strip" aria-label="Key evaluation metrics">
+                <div class="project-kpi-item">
+                  <span class="project-kpi-value">91.09% Acc</span>
+                  <span class="project-kpi-label">PAMAP2 1D-CNN · 91.23% F1 · 1.72 ms</span>
+                </div>
+                <div class="project-kpi-item">
+                  <span class="project-kpi-value">0.8723 AUC</span>
+                  <span class="project-kpi-label">SisFall Conv-Autoencoder · 91.10% Acc</span>
+                </div>
               </div>
-            </div>
 
-            <div class="project-details">
-              <p class="project-psi">
-                <strong>Overview:</strong> A dual deep-learning architecture for classifying human
-                activities and detecting abnormal movements using wearable accelerometer and
-                gyroscope data.
-              </p>
-              <p class="project-psi">
-                <strong>Architecture:</strong> A 1D-CNN classifier evaluates 12 physical activity
-                classes on PAMAP2, paired with a Conv-Autoencoder trained exclusively on normal
-                movement on SisFall, validated with subject-holdout splits and replayed in a
-                real-time Streamlit dashboard.
-              </p>
-              <p class="project-psi project-impact">
-                <strong>Results:</strong> PAMAP2: 91.09% accuracy, 91.23% weighted F1, 1.72
-                ms/window inference latency. SisFall: 91.10% accuracy and 0.8723 ROC-AUC.
-              </p>
-            </div>
+              <div class="project-details">
+                <p class="project-summary">
+                  Dual-model deep-learning system across separate evaluation tasks: 12-class
+                  activity recognition on PAMAP2 (1D-CNN) and reconstruction-based anomaly detection
+                  on SisFall (Conv-Autoencoder), replayed in Streamlit.
+                </p>
+              </div>
 
-            <ul class="stack-pills">
-              <li>Python</li>
-              <li>TensorFlow</li>
-              <li>Keras</li>
-              <li>NumPy</li>
-              <li>Pandas</li>
-              <li>Scikit-Learn</li>
-              <li>Streamlit</li>
-            </ul>
+              <ul class="stack-pills">
+                <li>Python</li>
+                <li>TensorFlow</li>
+                <li>Keras</li>
+                <li>NumPy</li>
+                <li>Pandas</li>
+                <li>Scikit-Learn</li>
+                <li>Streamlit</li>
+              </ul>
 
-            <div class="project-links">
-              <a
-                href="https://github.com/srujangandla/human_activity_recognition"
-                class="project-link-btn"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View Real-Time Human Activity Recognition repository on GitHub (opens in new tab)"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
+              <div class="project-links">
+                <a
+                  href="https://github.com/srujangandla/human_activity_recognition"
+                  class="project-link-btn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Real-Time Human Activity Recognition repository on GitHub (opens in new tab)"
                 >
-                  <path
-                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-                  ></path>
-                </svg>
-                <span>GitHub</span>
-              </a>
-              <a
-                href="https://srujangandla-human-activity-recognition-appdashboard-svhvin.streamlit.app"
-                class="project-link-btn project-link-btn--primary"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open Real-Time Human Activity Recognition live Streamlit demo (opens in new tab)"
-              >
-                <span>Live Demo</span>
-              </a>
-              <button
-                type="button"
-                class="project-detail-trigger"
-                data-project-detail="har-anomaly"
-              >
-                <span>Architecture &amp; Notes</span>
-                <span aria-hidden="true">&rarr;</span>
-              </button>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                    ></path>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href="https://srujangandla-human-activity-recognition-appdashboard-svhvin.streamlit.app"
+                  class="project-link-btn project-link-btn--primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Real-Time Human Activity Recognition live Streamlit demo (opens in new tab)"
+                >
+                  <span>Live Demo</span>
+                </a>
+                <button
+                  type="button"
+                  class="project-detail-trigger"
+                  data-project-detail="har-anomaly"
+                >
+                  <span>Explore Project</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
             </div>
           </article>
 
@@ -1190,85 +1361,73 @@
               </svg>
             </div>
 
-            <div class="project-top-row">
-              <span class="project-label project-label--violet"
-                >Telecom ML &middot; Team Project</span
-              >
-            </div>
-            <h3>Network Service Availability Prediction</h3>
-
-            <div class="project-kpi-strip" aria-label="Test evaluation metrics">
-              <div class="project-kpi-item">
-                <span class="project-kpi-value">0.9577 F1</span>
-                <span class="project-kpi-label">32,000 windows (3.86% anomalous)</span>
-              </div>
-              <div class="project-kpi-item">
-                <span class="project-kpi-value">1.00 Prec</span>
-                <span class="project-kpi-label">0.9189 Recall (Random Forest)</span>
-              </div>
-            </div>
-
-            <div class="project-details">
-              <p class="project-psi">
-                <strong>Overview:</strong> A three-member team project performing retrospective
-                anomaly classification on telecom KPI trace windows under severe class imbalance
-                (3.86% anomalous).
-              </p>
-              <p class="project-psi">
-                <strong>Approach:</strong> Transformed 18 original KPIs into 110 engineered
-                features, excluded leaky text fields, used a stratified 70/15/15 split, and compared
-                class-weighted Random Forest against majority-class and Logistic Regression
-                baselines.
-              </p>
-              <div class="project-contrib-box">
-                <span class="project-contrib-title">My Personal Contributions</span>
-                <ul class="project-contrib-list">
-                  <li>Feature engineering and development of 110 KPI features</li>
-                  <li>Model training and baseline evaluation</li>
-                  <li>Research paper preparation and technical documentation</li>
-                </ul>
-              </div>
-            </div>
-
-            <ul class="stack-pills">
-              <li>Python</li>
-              <li>Scikit-Learn</li>
-              <li>Pandas</li>
-              <li>NumPy</li>
-              <li>Matplotlib</li>
-              <li>Seaborn</li>
-              <li>Jupyter</li>
-            </ul>
-
-            <div class="project-links">
-              <a
-                href="https://github.com/srujangandla/network-service-availability-prediction"
-                class="project-link-btn"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View Network Service Availability Prediction repository on GitHub (opens in new tab)"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
+            <div class="project-body">
+              <div class="project-top-row">
+                <span class="project-label project-label--violet"
+                  >02 &middot; Telecom ML &middot; Team Project</span
                 >
-                  <path
-                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-                  ></path>
-                </svg>
-                <span>GitHub</span>
-              </a>
-              <button
-                type="button"
-                class="project-detail-trigger"
-                data-project-detail="network-telemetry"
-              >
-                <span>Architecture &amp; Notes</span>
-                <span aria-hidden="true">&rarr;</span>
-              </button>
+              </div>
+              <h3>Network Service Availability Prediction</h3>
+
+              <div class="project-kpi-strip" aria-label="Test evaluation metrics">
+                <div class="project-kpi-item">
+                  <span class="project-kpi-value">0.9577 F1</span>
+                  <span class="project-kpi-label">32,000 windows (3.86% anomalous)</span>
+                </div>
+                <div class="project-kpi-item">
+                  <span class="project-kpi-value">1.00 Prec</span>
+                  <span class="project-kpi-label">0.9189 Recall (Random Forest)</span>
+                </div>
+              </div>
+
+              <div class="project-details">
+                <p class="project-summary">
+                  Three-member team project for retrospective telecom anomaly classification across
+                  32,000 KPI windows (3.86% anomalous). My work: 110 engineered features, Random
+                  Forest evaluation, and technical documentation.
+                </p>
+              </div>
+
+              <ul class="stack-pills">
+                <li>Python</li>
+                <li>Scikit-Learn</li>
+                <li>Pandas</li>
+                <li>NumPy</li>
+                <li>Matplotlib</li>
+                <li>Seaborn</li>
+                <li>Jupyter</li>
+              </ul>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/srujangandla/network-service-availability-prediction"
+                  class="project-link-btn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Network Service Availability Prediction repository on GitHub (opens in new tab)"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                    ></path>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+                <button
+                  type="button"
+                  class="project-detail-trigger"
+                  data-project-detail="network-telemetry"
+                >
+                  <span>Explore Project</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
             </div>
           </article>
 
@@ -1553,78 +1712,70 @@
               </svg>
             </div>
 
-            <div class="project-top-row">
-              <span class="project-label">Epidemiological ML</span>
-            </div>
-            <h3>Disease Outbreak Prediction &amp; Surge Analysis</h3>
-
-            <div class="project-kpi-strip" aria-label="Key evaluation metrics">
-              <div class="project-kpi-item">
-                <span class="project-kpi-value">0.95 RMSE</span>
-                <span class="project-kpi-label">R&sup2; 0.18 vs 0.00 baseline</span>
+            <div class="project-body">
+              <div class="project-top-row">
+                <span class="project-label">03 &middot; Epidemiological ML</span>
               </div>
-              <div class="project-kpi-item">
-                <span class="project-kpi-value">0.44 PR-AUC</span>
-                <span class="project-kpi-label">Surge classifier vs 0.22 baseline</span>
+              <h3>Disease Outbreak Prediction &amp; Surge Analysis</h3>
+
+              <div class="project-kpi-strip" aria-label="Key evaluation metrics">
+                <div class="project-kpi-item">
+                  <span class="project-kpi-value">0.95 RMSE</span>
+                  <span class="project-kpi-label">R&sup2; 0.18 vs 0.00 baseline</span>
+                </div>
+                <div class="project-kpi-item">
+                  <span class="project-kpi-value">0.44 PR-AUC</span>
+                  <span class="project-kpi-label">Surge classifier vs 0.22 baseline</span>
+                </div>
               </div>
-            </div>
 
-            <div class="project-details">
-              <p class="project-psi">
-                <strong>Overview:</strong> An epidemiological machine-learning pipeline analysing
-                8,970 Indian district outbreak reports and climate telemetry to predict disease case
-                counts and identify potential surges.
-              </p>
-              <p class="project-psi">
-                <strong>Approach:</strong> Built two separate models under strict temporal
-                validation (Train: 2009&ndash;2017, Test: 2018&ndash;2019, Stress test:
-                2020&ndash;2022): Random Forest regression for case counts and Logistic Regression
-                for surge classification.
-              </p>
-              <p class="project-psi project-impact">
-                <strong>Results:</strong> Regression RMSE 0.95 (R&sup2; 0.18 vs 0.00 baseline);
-                surge PR-AUC 0.44 vs 0.22 baseline.
-              </p>
-            </div>
+              <div class="project-details">
+                <p class="project-summary">
+                  Epidemiological ML pipeline on 8,970 Indian district reports and climate data with
+                  temporal splits (2009–2017 / 2018–2019 / 2020–2022), pairing Random Forest case
+                  regression with Logistic surge classification.
+                </p>
+              </div>
 
-            <ul class="stack-pills">
-              <li>R</li>
-              <li>Random Forest</li>
-              <li>Logistic Regression</li>
-              <li>K-Means</li>
-              <li>Caret</li>
-              <li>ggplot2</li>
-            </ul>
+              <ul class="stack-pills">
+                <li>R</li>
+                <li>Random Forest</li>
+                <li>Logistic Regression</li>
+                <li>K-Means</li>
+                <li>Caret</li>
+                <li>ggplot2</li>
+              </ul>
 
-            <div class="project-links">
-              <a
-                href="https://github.com/srujangandla/Disease-Outbreak-Prediction-and-Surge-Analysis"
-                class="project-link-btn"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View Disease Outbreak Prediction and Surge Analysis repository on GitHub (opens in new tab)"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
+              <div class="project-links">
+                <a
+                  href="https://github.com/srujangandla/Disease-Outbreak-Prediction-and-Surge-Analysis"
+                  class="project-link-btn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Disease Outbreak Prediction and Surge Analysis repository on GitHub (opens in new tab)"
                 >
-                  <path
-                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-                  ></path>
-                </svg>
-                <span>GitHub</span>
-              </a>
-              <button
-                type="button"
-                class="project-detail-trigger"
-                data-project-detail="disease-outbreak"
-              >
-                <span>Architecture &amp; Notes</span>
-                <span aria-hidden="true">&rarr;</span>
-              </button>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                    ></path>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+                <button
+                  type="button"
+                  class="project-detail-trigger"
+                  data-project-detail="disease-outbreak"
+                >
+                  <span>Explore Project</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
             </div>
           </article>
 
@@ -1776,69 +1927,69 @@
               </svg>
             </div>
 
-            <div class="project-top-row">
-              <span class="project-label project-label--violet">Full-Stack &amp; WebSockets</span>
-            </div>
-            <h3>BunkRide &ndash; Full-Stack Ride Booking Platform</h3>
-
-            <div class="project-kpi-strip" aria-label="Core system capabilities">
-              <div class="project-kpi-item">
-                <span class="project-kpi-value">Socket.IO</span>
-                <span class="project-kpi-label">Live requests &amp; GPS tracking</span>
-              </div>
-              <div class="project-kpi-item">
-                <span class="project-kpi-value">JWT + Maps</span>
-                <span class="project-kpi-label">Role-based routing &amp; routes</span>
-              </div>
-            </div>
-
-            <div class="project-details">
-              <p class="project-psi">
-                <strong>Overview:</strong> A full-stack ride-booking platform enabling real-time
-                communication between riders and drivers.
-              </p>
-              <p class="project-psi">
-                <strong>Features:</strong> JWT authentication, Rider and Driver roles with
-                role-based routing, real-time ride requests and acceptance over Socket.IO, live
-                location tracking, and Google Maps route rendering.
-              </p>
-            </div>
-
-            <ul class="stack-pills">
-              <li>React</li>
-              <li>Node.js</li>
-              <li>Express</li>
-              <li>MongoDB</li>
-              <li>Socket.IO</li>
-              <li>JWT</li>
-              <li>Google Maps API</li>
-            </ul>
-
-            <div class="project-links">
-              <a
-                href="https://github.com/srujangandla/bunkride"
-                class="project-link-btn"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View BunkRide repository on GitHub (opens in new tab)"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
+            <div class="project-body">
+              <div class="project-top-row">
+                <span class="project-label project-label--violet"
+                  >04 &middot; Full-Stack &amp; WebSockets</span
                 >
-                  <path
-                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-                  ></path>
-                </svg>
-                <span>GitHub</span>
-              </a>
-              <button type="button" class="project-detail-trigger" data-project-detail="bunkride">
-                <span>Architecture &amp; Notes</span>
-                <span aria-hidden="true">&rarr;</span>
-              </button>
+              </div>
+              <h3>BunkRide &ndash; Full-Stack Ride Booking Platform</h3>
+
+              <div class="project-kpi-strip" aria-label="Core system capabilities">
+                <div class="project-kpi-item">
+                  <span class="project-kpi-value">Socket.IO</span>
+                  <span class="project-kpi-label">Live requests &amp; GPS tracking</span>
+                </div>
+                <div class="project-kpi-item">
+                  <span class="project-kpi-value">JWT + Maps</span>
+                  <span class="project-kpi-label">Role-based routing &amp; routes</span>
+                </div>
+              </div>
+
+              <div class="project-details">
+                <p class="project-summary">
+                  Full-stack MERN ride-booking platform with JWT auth, Rider and Driver role-based
+                  routing, real-time ride requests and acceptance over Socket.IO, live GPS tracking,
+                  and Google Maps route rendering.
+                </p>
+              </div>
+
+              <ul class="stack-pills">
+                <li>React</li>
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>MongoDB</li>
+                <li>Socket.IO</li>
+                <li>JWT</li>
+                <li>Google Maps API</li>
+              </ul>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/srujangandla/bunkride"
+                  class="project-link-btn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View BunkRide repository on GitHub (opens in new tab)"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                    ></path>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" class="project-detail-trigger" data-project-detail="bunkride">
+                  <span>Explore Project</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
             </div>
           </article>
         </div>
@@ -1870,12 +2021,9 @@
               <h3 class="timeline-title">Data Science Intern</h3>
               <p class="timeline-org">Thiranex EduTech LLP</p>
               <ul class="timeline-list">
-                <li>Completed four assigned internship milestones on schedule.</li>
-                <li>
-                  Data cleaning and preprocessing, exploratory data analysis, and data
-                  visualisation.
-                </li>
-                <li>Predictive modelling and a real-world data project.</li>
+                <li>Data cleaning and exploratory data analysis.</li>
+                <li>Data visualisation and predictive modelling.</li>
+                <li>Data processing pipeline contributions.</li>
               </ul>
             </article>
           </div>

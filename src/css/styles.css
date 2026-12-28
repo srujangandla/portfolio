@@ -779,7 +779,7 @@ main,
 }
 
 /* ==========================================================================
-   HERO SECTION (Galaxy Identity + System Benchmark Panel)
+   HERO SECTION (Galaxy Identity + Abstract Cosmic Orbital Visual)
    ========================================================================== */
 
 .hero-section {
@@ -1009,90 +1009,135 @@ main,
   font-weight: 500;
 }
 
-/* Right Column: Cosmic System Benchmarks Panel */
-.hero-metrics-panel {
-  background: var(--bg-surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-md);
-}
-
-.metrics-panel-header {
+/* Right Column: Abstract Cosmic Orbital Visual */
+.hero-orbital-stage {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-bottom: 1rem;
-  margin-bottom: 1.15rem;
-  border-bottom: 1px solid var(--border-subtle);
+  justify-content: center;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  pointer-events: none;
+  user-select: none;
 }
 
-.metrics-panel-title {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
+.orbital-nebula {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 36%, rgba(96, 165, 250, 0.2) 0%, transparent 52%),
+    radial-gradient(circle at 64% 62%, rgba(129, 140, 248, 0.16) 0%, transparent 56%),
+    radial-gradient(circle at 50% 50%, rgba(29, 58, 104, 0.28) 0%, transparent 70%);
+  filter: blur(22px);
+  opacity: 0.9;
+  animation: cosmicSpherePulse 12s ease-in-out infinite;
 }
 
-.metrics-panel-badge {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--accent-violet-bright);
-  background: var(--accent-violet-soft);
-  border: 1px solid var(--accent-violet-border);
-  padding: 0.2rem 0.55rem;
-  border-radius: var(--radius-pill);
+.orbital-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-.hero-stat-strip {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.85rem;
+.orbital-sphere-glow {
+  transform-origin: 240px 240px;
+  animation: cosmicSpherePulse 10s ease-in-out infinite;
 }
 
-.stat-card {
-  padding: 1.1rem;
-  border-radius: var(--radius-md);
-  background: rgba(8, 11, 20, 0.55);
-  border: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  transition:
-    border-color var(--transition-fast) ease,
-    transform var(--transition-fast) ease,
-    box-shadow var(--transition-fast) ease;
+.orbital-ring-inner {
+  transform-origin: 240px 240px;
+  animation: orbitalRotateSlow 64s linear infinite;
 }
 
-.stat-card:hover {
-  border-color: var(--accent-blue-border);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 18px rgba(96, 165, 250, 0.12);
+.orbital-ring-sat-1 {
+  transform-origin: 240px 240px;
+  animation: orbitalPrecess 18s ease-in-out infinite;
 }
 
-.stat-number {
-  font-family: var(--font-mono);
-  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
-  font-weight: 700;
-  color: var(--text-heading);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+.orbital-ring-sat-2 {
+  transform-origin: 240px 240px;
+  animation: orbitalPrecessReverse 22s ease-in-out infinite;
 }
 
-.stat-number--accent {
-  color: var(--accent-blue-bright);
+.orbital-particle {
+  opacity: 0.55;
 }
 
-.stat-label {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  line-height: 1.4;
+.orbital-particle.p1 {
+  animation: cosmicFloat 7.5s ease-in-out infinite;
+}
+.orbital-particle.p2 {
+  animation: cosmicFloat 9s ease-in-out 1.2s infinite;
+}
+.orbital-particle.p3 {
+  animation: cosmicFloat 8.2s ease-in-out 2.4s infinite;
+}
+.orbital-particle.p4 {
+  animation: cosmicFloat 10s ease-in-out 0.8s infinite;
+}
+.orbital-particle.p5 {
+  animation: cosmicFloat 8.8s ease-in-out 3.1s infinite;
+}
+.orbital-particle.p6 {
+  animation: cosmicFloat 9.4s ease-in-out 1.7s infinite;
+}
+
+@keyframes orbitalRotateSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitalPrecess {
+  0%,
+  100% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  50% {
+    transform: rotate(6deg) translate(-4px, 3px);
+  }
+}
+
+@keyframes orbitalPrecessReverse {
+  0%,
+  100% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  50% {
+    transform: rotate(-7deg) translate(4px, -3px);
+  }
+}
+
+@keyframes cosmicSpherePulse {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes cosmicFloat {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateY(-7px);
+  }
 }
 
 /* ==========================================================================
@@ -1311,25 +1356,33 @@ main,
 .projects-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
 .project-card {
-  padding: 1.5rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   height: 100%;
 }
 
-.project-card:hover {
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.project-card:hover,
+.project-card:focus-within {
   border-color: var(--accent-blue-border);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .project-preview {
   aspect-ratio: 16 / 9;
   width: 100%;
-  margin-bottom: 1.25rem;
+  flex-shrink: 0;
+  margin-bottom: 1rem;
   border-radius: var(--radius-sm);
   background: #080b14;
   border: 1px solid var(--border-subtle);
@@ -1394,19 +1447,19 @@ main,
 }
 
 .project-card h3 {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.3;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
   color: var(--text-heading);
 }
 
 .project-kpi-strip {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  padding: 0.85rem 1rem;
-  margin-bottom: 1.15rem;
+  gap: 0.65rem;
+  padding: 0.75rem 0.85rem;
+  margin-bottom: 0.95rem;
   border-radius: var(--radius-sm);
   background: rgba(8, 11, 20, 0.62);
   border: 1px solid var(--border-subtle);
@@ -1420,23 +1473,28 @@ main,
 
 .project-kpi-value {
   font-family: var(--font-mono);
-  font-size: 1.25rem;
+  font-size: 1.075rem;
   font-weight: 700;
   color: var(--accent-blue-bright);
   line-height: 1.15;
 }
 
 .project-kpi-label {
-  font-size: 0.735rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
 }
 
 .project-details {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  margin-bottom: 1.25rem;
-  flex-grow: 1;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.project-summary {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-body);
 }
 
 .project-psi {
@@ -1667,7 +1725,32 @@ main,
 
 .modal-sections {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.15rem;
+}
+
+.modal-tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin-top: 0.25rem;
+}
+
+.modal-tech-pills li {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-body);
+  background: rgba(16, 21, 33, 0.72);
+  border: 1px solid var(--border-subtle);
+  padding: 0.26rem 0.65rem;
+  border-radius: var(--radius-xs);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
 }
 
 .modal-block {
