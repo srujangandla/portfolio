@@ -16,12 +16,14 @@ export function initNavigation() {
     if (!navToggle || !navMenu) return;
     navToggle.setAttribute('aria-expanded', 'true');
     navMenu.classList.add('active');
+    document.body.classList.add('menu-open');
   }
 
   function closeMenu() {
     if (!navToggle || !navMenu) return;
     navToggle.setAttribute('aria-expanded', 'false');
     navMenu.classList.remove('active');
+    document.body.classList.remove('menu-open');
   }
 
   if (navToggle && navMenu) {
@@ -59,6 +61,17 @@ export function initNavigation() {
     };
     document.addEventListener('keydown', onKeyDown);
     cleanups.push(() => document.removeEventListener('keydown', onKeyDown));
+
+    const desktopMedia = window.matchMedia('(min-width: 769px)');
+    const onViewportChange = (event) => {
+      if (event.matches && navMenu.classList.contains('active')) {
+        closeMenu();
+      }
+    };
+    if (desktopMedia.addEventListener) {
+      desktopMedia.addEventListener('change', onViewportChange);
+      cleanups.push(() => desktopMedia.removeEventListener('change', onViewportChange));
+    }
   }
 
   // Sticky navbar shrink & blur past 40px scroll
