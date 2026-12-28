@@ -55,10 +55,6 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .certifications-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -81,6 +77,17 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+  }
+}
+
+@media (min-width: 768px) {
+  .expertise-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .expertise-panel {
+    min-height: 152px;
   }
 }
 
@@ -124,9 +131,10 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .skills-grid {
-    gap: 1.1rem 1.35rem;
+@media (min-width: 1180px) {
+  .expertise-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
   }
 }
 
