@@ -222,8 +222,8 @@ export function initStarfield() {
     return c;
   }
 
-  const glowSpriteBlue = createGlowSprite('rgba(96, 165, 250, 0.62)', 'rgba(29, 58, 104, 0.24)');
-  const glowSpriteViolet = createGlowSprite('rgba(129, 140, 248, 0.56)', 'rgba(29, 58, 104, 0.2)');
+  const glowSpriteBlue = createGlowSprite('rgba(0, 223, 255, 0.58)', 'rgba(54, 123, 255, 0.24)');
+  const glowSpriteViolet = createGlowSprite('rgba(224, 43, 255, 0.52)', 'rgba(54, 123, 255, 0.2)');
 
   // Offscreen subtle 4-point celestial flare sprite for rare brightest foreground stars
   const flareSpriteCanvas = document.createElement('canvas');
@@ -231,15 +231,15 @@ export function initStarfield() {
   flareSpriteCanvas.height = 48;
   const fCtx = flareSpriteCanvas.getContext('2d');
   const hGrad = fCtx.createLinearGradient(0, 24, 48, 24);
-  hGrad.addColorStop(0, 'rgba(96, 165, 250, 0)');
-  hGrad.addColorStop(0.5, 'rgba(226, 232, 240, 0.72)');
-  hGrad.addColorStop(1, 'rgba(96, 165, 250, 0)');
+  hGrad.addColorStop(0, 'rgba(0, 223, 255, 0)');
+  hGrad.addColorStop(0.5, 'rgba(245, 247, 255, 0.76)');
+  hGrad.addColorStop(1, 'rgba(0, 223, 255, 0)');
   fCtx.fillStyle = hGrad;
   fCtx.fillRect(4, 23.2, 40, 1.6);
   const vGrad = fCtx.createLinearGradient(24, 0, 24, 48);
-  vGrad.addColorStop(0, 'rgba(96, 165, 250, 0)');
-  vGrad.addColorStop(0.5, 'rgba(226, 232, 240, 0.72)');
-  vGrad.addColorStop(1, 'rgba(96, 165, 250, 0)');
+  vGrad.addColorStop(0, 'rgba(0, 223, 255, 0)');
+  vGrad.addColorStop(0.5, 'rgba(245, 247, 255, 0.76)');
+  vGrad.addColorStop(1, 'rgba(0, 223, 255, 0)');
   fCtx.fillStyle = vGrad;
   fCtx.fillRect(23.2, 4, 1.6, 40);
 
@@ -249,9 +249,9 @@ export function initStarfield() {
   nodeGlowCanvas.height = 24;
   const nCtx = nodeGlowCanvas.getContext('2d');
   const nGrad = nCtx.createRadialGradient(12, 12, 0, 12, 12, 12);
-  nGrad.addColorStop(0, 'rgba(226, 232, 240, 0.95)');
-  nGrad.addColorStop(0.32, 'rgba(96, 165, 250, 0.52)');
-  nGrad.addColorStop(1, 'rgba(96, 165, 250, 0)');
+  nGrad.addColorStop(0, 'rgba(245, 247, 255, 0.95)');
+  nGrad.addColorStop(0.32, 'rgba(0, 223, 255, 0.52)');
+  nGrad.addColorStop(1, 'rgba(54, 123, 255, 0)');
   nCtx.fillStyle = nGrad;
   nCtx.fillRect(0, 0, 24, 24);
 
@@ -261,15 +261,15 @@ export function initStarfield() {
   bokehSpriteCanvas.height = 96;
   const bokehCtx = bokehSpriteCanvas.getContext('2d');
   const bokehGrad = bokehCtx.createRadialGradient(48, 48, 0, 48, 48, 48);
-  bokehGrad.addColorStop(0, 'rgba(191, 219, 254, 0.86)');
-  bokehGrad.addColorStop(0.35, 'rgba(129, 140, 248, 0.42)');
-  bokehGrad.addColorStop(0.7, 'rgba(29, 58, 104, 0.18)');
-  bokehGrad.addColorStop(1, 'rgba(29, 58, 104, 0)');
+  bokehGrad.addColorStop(0, 'rgba(0, 223, 255, 0.8)');
+  bokehGrad.addColorStop(0.35, 'rgba(224, 43, 255, 0.36)');
+  bokehGrad.addColorStop(0.7, 'rgba(54, 123, 255, 0.16)');
+  bokehGrad.addColorStop(1, 'rgba(5, 5, 25, 0)');
   bokehCtx.fillStyle = bokehGrad;
   bokehCtx.fillRect(0, 0, 96, 96);
 
-  // Spectral circular dot sprites (#E2E8F0 star white, #93C5FD blue-white, #C7D2FE violet-white)
-  const SPECTRAL_TONES = ['#e2e8f0', '#bfdbfe', '#c7d2fe'];
+  // Spectral circular dot sprites (#F5F7FF star white, #99F0FF cyan-white, #F4C4FF magenta-white)
+  const SPECTRAL_TONES = ['#f5f7ff', '#99f0ff', '#f4c4ff'];
   const DOT_RADII = [0.5, 0.8, 1.2, 1.8, 2.3];
   const starDotSprites = SPECTRAL_TONES.map((hex) =>
     DOT_RADII.map((radius) => {
@@ -292,10 +292,10 @@ export function initStarfield() {
   shootingStarSprite.height = 8;
   const ssCtx = shootingStarSprite.getContext('2d');
   const ssGrad = ssCtx.createLinearGradient(0, 0, 200, 0);
-  ssGrad.addColorStop(0, 'rgba(29, 58, 104, 0)');
-  ssGrad.addColorStop(0.55, 'rgba(96, 165, 250, 0.42)');
-  ssGrad.addColorStop(0.85, 'rgba(226, 232, 240, 0.78)');
-  ssGrad.addColorStop(1, 'rgba(248, 250, 252, 0.96)');
+  ssGrad.addColorStop(0, 'rgba(54, 123, 255, 0)');
+  ssGrad.addColorStop(0.55, 'rgba(0, 223, 255, 0.46)');
+  ssGrad.addColorStop(0.85, 'rgba(245, 247, 255, 0.82)');
+  ssGrad.addColorStop(1, 'rgba(255, 255, 255, 0.96)');
   ssCtx.strokeStyle = ssGrad;
   ssCtx.lineWidth = 1.5;
   ssCtx.lineCap = 'round';
@@ -669,7 +669,7 @@ export function initStarfield() {
 
     ctx.save();
     ctx.lineWidth = 0.9;
-    ctx.strokeStyle = `rgba(147, 197, 253, ${(0.115 * baseAlpha).toFixed(3)})`;
+    ctx.strokeStyle = `rgba(0, 223, 255, ${(0.105 * baseAlpha).toFixed(3)})`;
     ctx.beginPath();
 
     for (let i = 0; i < constellationEdges.length; i++) {
@@ -701,7 +701,7 @@ export function initStarfield() {
 
       if (dx * dx + dy * dy <= maxEdgeSpanSq) {
         ctx.lineWidth = 1.25;
-        ctx.strokeStyle = `rgba(96, 165, 250, ${(0.24 * baseAlpha * pulseStrength).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(0, 223, 255, ${(0.24 * baseAlpha * pulseStrength).toFixed(3)})`;
         ctx.beginPath();
         ctx.moveTo(ax, ay);
         ctx.lineTo(bx, by);

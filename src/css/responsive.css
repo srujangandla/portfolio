@@ -83,6 +83,7 @@
 @media (min-width: 768px) {
   .hero-orbital-stage {
     max-width: 340px;
+    margin-top: 0.5rem;
   }
 
   .expertise-grid {
@@ -127,12 +128,15 @@
 
 @media (min-width: 960px) {
   .hero-layout {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 3.25rem;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 2.5rem;
+    align-items: start;
   }
 
   .hero-orbital-stage {
-    max-width: 440px;
+    max-width: clamp(340px, 36vw, 480px);
+    margin-top: clamp(-2.75rem, -3vw, -1.5rem);
+    margin-left: clamp(-1.5rem, -1.5vw, -0.5rem);
   }
 
   .about-editorial-grid {

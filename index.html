@@ -320,166 +320,251 @@
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <defs>
-                  <!-- Central Planet / Celestial Sphere -->
-                  <radialGradient id="planetBodyGrad" cx="34%" cy="30%" r="68%">
-                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.45" />
-                    <stop offset="24%" stop-color="#1e3a6e" stop-opacity="0.92" />
-                    <stop offset="58%" stop-color="#0d152a" stop-opacity="0.98" />
-                    <stop offset="86%" stop-color="#070a14" stop-opacity="1" />
-                    <stop offset="100%" stop-color="#05070e" stop-opacity="1" />
+                  <!-- Central Planet Base (Deep Cosmic Blue & Space Black) -->
+                  <radialGradient id="planetBodyGrad" cx="30%" cy="26%" r="72%">
+                    <stop offset="0%" stop-color="#367bff" stop-opacity="0.95" />
+                    <stop offset="28%" stop-color="#19347a" stop-opacity="0.98" />
+                    <stop offset="58%" stop-color="#0b1025" stop-opacity="1" />
+                    <stop offset="88%" stop-color="#050519" stop-opacity="1" />
+                    <stop offset="100%" stop-color="#030410" stop-opacity="1" />
                   </radialGradient>
 
-                  <!-- Planet Crescent Rim Illumination -->
-                  <radialGradient id="planetRimGrad" cx="26%" cy="24%" r="76%">
-                    <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.55" />
-                    <stop offset="30%" stop-color="#60a5fa" stop-opacity="0.18" />
-                    <stop offset="62%" stop-color="#818cf8" stop-opacity="0.06" />
-                    <stop offset="100%" stop-color="#070a12" stop-opacity="0" />
+                  <!-- Upper-Left Vibrant Cyan Atmospheric Illumination -->
+                  <radialGradient id="planetCyanLight" cx="20%" cy="18%" r="64%">
+                    <stop offset="0%" stop-color="#b8f8ff" stop-opacity="0.72" />
+                    <stop offset="24%" stop-color="#00dfff" stop-opacity="0.46" />
+                    <stop offset="54%" stop-color="#367bff" stop-opacity="0.12" />
+                    <stop offset="100%" stop-color="#050519" stop-opacity="0" />
                   </radialGradient>
+
+                  <!-- Lower-Right Subtle Magenta Rim Bounce Light -->
+                  <radialGradient id="planetMagentaRim" cx="84%" cy="80%" r="58%">
+                    <stop offset="0%" stop-color="#e02bff" stop-opacity="0.34" />
+                    <stop offset="38%" stop-color="#9b26d9" stop-opacity="0.12" />
+                    <stop offset="75%" stop-color="#050519" stop-opacity="0" />
+                  </radialGradient>
+
+                  <!-- Spherical Terminator Shadow for 3D Depth -->
+                  <radialGradient id="planetShadowGrad" cx="70%" cy="72%" r="74%">
+                    <stop offset="0%" stop-color="#030410" stop-opacity="0.76" />
+                    <stop offset="52%" stop-color="#050519" stop-opacity="0.36" />
+                    <stop offset="100%" stop-color="#050519" stop-opacity="0" />
+                  </radialGradient>
+
+                  <!-- Atmospheric Fresnel Rim Stroke -->
+                  <linearGradient id="planetRimStroke" x1="12%" y1="10%" x2="88%" y2="90%">
+                    <stop offset="0%" stop-color="#00dfff" stop-opacity="0.82" />
+                    <stop offset="38%" stop-color="#367bff" stop-opacity="0.35" />
+                    <stop offset="72%" stop-color="#0b1025" stop-opacity="0.12" />
+                    <stop offset="100%" stop-color="#e02bff" stop-opacity="0.48" />
+                  </linearGradient>
 
                   <!-- Outer Atmospheric Corona -->
                   <radialGradient id="planetCoronaGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="46%" stop-color="#60a5fa" stop-opacity="0.24" />
-                    <stop offset="68%" stop-color="#818cf8" stop-opacity="0.1" />
-                    <stop offset="100%" stop-color="#070a12" stop-opacity="0" />
+                    <stop offset="46%" stop-color="#00dfff" stop-opacity="0.24" />
+                    <stop offset="68%" stop-color="#367bff" stop-opacity="0.14" />
+                    <stop offset="84%" stop-color="#e02bff" stop-opacity="0.08" />
+                    <stop offset="100%" stop-color="#050519" stop-opacity="0" />
                   </radialGradient>
 
-                  <!-- Orbital Ring Gradients -->
-                  <linearGradient id="ringBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.72" />
-                    <stop offset="45%" stop-color="#60a5fa" stop-opacity="0.24" />
-                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0.06" />
+                  <!-- Orbital Ring Gradients (Cyan -> Cosmic Blue -> Magenta Highlights) -->
+                  <linearGradient id="ringPrimaryGrad" x1="0%" y1="20%" x2="100%" y2="80%">
+                    <stop offset="0%" stop-color="#00dfff" stop-opacity="0.92" />
+                    <stop offset="36%" stop-color="#367bff" stop-opacity="0.62" />
+                    <stop offset="74%" stop-color="#7c4dff" stop-opacity="0.42" />
+                    <stop offset="100%" stop-color="#e02bff" stop-opacity="0.58" />
                   </linearGradient>
 
-                  <linearGradient id="ringVioletGrad" x1="100%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#a5b4fc" stop-opacity="0.55" />
-                    <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22" />
-                    <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.04" />
+                  <linearGradient id="ringSecondaryGrad" x1="100%" y1="15%" x2="0%" y2="85%">
+                    <stop offset="0%" stop-color="#00dfff" stop-opacity="0.72" />
+                    <stop offset="50%" stop-color="#367bff" stop-opacity="0.44" />
+                    <stop offset="100%" stop-color="#e02bff" stop-opacity="0.38" />
                   </linearGradient>
 
-                  <linearGradient id="ringCyanGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.06" />
-                    <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.48" />
-                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0.1" />
+                  <linearGradient id="ringOuterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e02bff" stop-opacity="0.48" />
+                    <stop offset="50%" stop-color="#367bff" stop-opacity="0.24" />
+                    <stop offset="100%" stop-color="#00dfff" stop-opacity="0.32" />
                   </linearGradient>
 
-                  <!-- Clip paths to split back & front ring arcs around the sphere -->
-                  <clipPath id="frontArcClip">
-                    <rect x="0" y="240" width="480" height="240" />
-                  </clipPath>
+                  <!-- Local Ring Axis Clip Paths for True 3D Foreground/Background Layering -->
                   <clipPath id="backArcClip">
                     <rect x="0" y="0" width="480" height="240" />
                   </clipPath>
+                  <clipPath id="frontArcClip">
+                    <rect x="0" y="240" width="480" height="240" />
+                  </clipPath>
 
                   <radialGradient id="nodeGlowBlue" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#e0f2fe" stop-opacity="1" />
-                    <stop offset="45%" stop-color="#60a5fa" stop-opacity="0.7" />
-                    <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
+                    <stop offset="0%" stop-color="#f5f7ff" stop-opacity="1" />
+                    <stop offset="45%" stop-color="#00dfff" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="#00dfff" stop-opacity="0" />
                   </radialGradient>
 
                   <radialGradient id="nodeGlowViolet" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#ede9fe" stop-opacity="0.95" />
-                    <stop offset="45%" stop-color="#818cf8" stop-opacity="0.65" />
-                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+                    <stop offset="0%" stop-color="#fdf4ff" stop-opacity="0.98" />
+                    <stop offset="45%" stop-color="#e02bff" stop-opacity="0.78" />
+                    <stop offset="100%" stop-color="#e02bff" stop-opacity="0" />
                   </radialGradient>
                 </defs>
 
                 <!-- Distant Micro Stars -->
-                <g class="orbital-stars" opacity="0.75">
-                  <circle cx="74" cy="96" r="1.2" fill="#e2e8f0" opacity="0.6" />
-                  <circle cx="408" cy="84" r="1.4" fill="#93c5fd" opacity="0.7" />
-                  <circle cx="430" cy="330" r="1.1" fill="#e2e8f0" opacity="0.45" />
-                  <circle cx="58" cy="358" r="1.3" fill="#a5b4fc" opacity="0.55" />
-                  <circle cx="148" cy="48" r="0.9" fill="#e2e8f0" opacity="0.4" />
-                  <circle cx="352" cy="414" r="1.2" fill="#60a5fa" opacity="0.6" />
-                  <circle cx="96" cy="212" r="0.9" fill="#e2e8f0" opacity="0.35" />
-                  <circle cx="392" cy="196" r="1" fill="#c4b5fd" opacity="0.45" />
+                <g class="orbital-stars" opacity="0.82">
+                  <circle cx="64" cy="88" r="1.2" fill="#f5f7ff" opacity="0.65" />
+                  <circle cx="416" cy="78" r="1.4" fill="#00dfff" opacity="0.75" />
+                  <circle cx="436" cy="336" r="1.1" fill="#f5f7ff" opacity="0.45" />
+                  <circle cx="52" cy="364" r="1.3" fill="#e02bff" opacity="0.6" />
+                  <circle cx="144" cy="44" r="0.9" fill="#f5f7ff" opacity="0.42" />
+                  <circle cx="356" cy="422" r="1.2" fill="#367bff" opacity="0.65" />
+                  <circle cx="88" cy="212" r="0.9" fill="#f5f7ff" opacity="0.38" />
+                  <circle cx="398" cy="196" r="1" fill="#eb6eff" opacity="0.52" />
                 </g>
 
-                <!-- Outer Faint Inclined Orbit -->
-                <g class="orbital-ring-group orbital-ring-outer" transform="rotate(-24 240 240)">
-                  <ellipse
-                    cx="240"
-                    cy="240"
-                    rx="206"
-                    ry="74"
-                    stroke="url(#ringVioletGrad)"
-                    stroke-width="1"
-                    stroke-dasharray="3 6"
-                    opacity="0.55"
-                  />
-                </g>
-
-                <!-- Back Half of Primary & Secondary Rings (Behind Sphere) -->
-                <g clip-path="url(#backArcClip)">
-                  <g transform="rotate(-18 240 240)">
+                <!-- Outer Faint Inclined Track (Behind Sphere) -->
+                <g transform="rotate(-28 240 240)">
+                  <g clip-path="url(#backArcClip)">
                     <ellipse
                       cx="240"
                       cy="240"
-                      rx="178"
-                      ry="58"
-                      stroke="url(#ringBlueGrad)"
-                      stroke-width="1.25"
+                      rx="224"
+                      ry="74"
+                      stroke="url(#ringOuterGrad)"
+                      stroke-width="0.9"
+                      stroke-dasharray="3 7"
                       opacity="0.42"
                     />
                   </g>
-                  <g transform="rotate(28 240 240)">
+                </g>
+
+                <!-- Back Halves of Primary & Secondary Rings (Behind Planet) -->
+                <g transform="rotate(-18 240 240)">
+                  <g clip-path="url(#backArcClip)">
                     <ellipse
                       cx="240"
                       cy="240"
-                      rx="146"
-                      ry="44"
-                      stroke="url(#ringCyanGrad)"
-                      stroke-width="1"
-                      opacity="0.34"
+                      rx="206"
+                      ry="62"
+                      stroke="url(#ringPrimaryGrad)"
+                      stroke-width="1.35"
+                      opacity="0.36"
+                    />
+                    <ellipse
+                      cx="240"
+                      cy="240"
+                      rx="194"
+                      ry="57"
+                      stroke="url(#ringPrimaryGrad)"
+                      stroke-width="0.7"
+                      opacity="0.22"
                     />
                   </g>
                 </g>
 
-                <!-- Atmospheric Corona Behind Sphere -->
+                <g transform="rotate(24 240 240)">
+                  <g clip-path="url(#backArcClip)">
+                    <ellipse
+                      cx="240"
+                      cy="240"
+                      rx="172"
+                      ry="48"
+                      stroke="url(#ringSecondaryGrad)"
+                      stroke-width="1.1"
+                      opacity="0.3"
+                    />
+                  </g>
+                </g>
+
+                <!-- Atmospheric Corona Behind Planet -->
                 <circle
                   class="orbital-sphere-glow"
                   cx="240"
                   cy="240"
-                  r="118"
+                  r="134"
                   fill="url(#planetCoronaGrad)"
                 />
 
-                <!-- Central Celestial Sphere -->
+                <!-- Central Celestial Sphere (r=90, +18% scale with multi-layer 3D shading) -->
                 <g class="orbital-sphere">
-                  <circle cx="240" cy="240" r="76" fill="url(#planetBodyGrad)" />
-                  <circle cx="240" cy="240" r="76" fill="url(#planetRimGrad)" />
+                  <circle cx="240" cy="240" r="90" fill="url(#planetBodyGrad)" />
+                  <circle cx="240" cy="240" r="90" fill="url(#planetShadowGrad)" />
+                  <circle cx="240" cy="240" r="90" fill="url(#planetCyanLight)" />
+                  <circle cx="240" cy="240" r="90" fill="url(#planetMagentaRim)" />
                   <circle
                     cx="240"
                     cy="240"
-                    r="75.5"
-                    stroke="rgba(147, 197, 253, 0.24)"
-                    stroke-width="1"
+                    r="89.4"
+                    stroke="url(#planetRimStroke)"
+                    stroke-width="1.35"
                   />
                 </g>
 
-                <!-- Front Half of Primary & Secondary Rings (In Front of Sphere) -->
-                <g clip-path="url(#frontArcClip)">
-                  <g transform="rotate(-18 240 240)">
+                <!-- Front Halves of Primary, Secondary & Outer Rings (In Front of Planet) -->
+                <g transform="rotate(-18 240 240)">
+                  <g clip-path="url(#frontArcClip)">
                     <ellipse
                       cx="240"
                       cy="240"
-                      rx="178"
-                      ry="58"
-                      stroke="url(#ringBlueGrad)"
-                      stroke-width="1.4"
-                      opacity="0.88"
+                      rx="206"
+                      ry="62"
+                      stroke="url(#ringPrimaryGrad)"
+                      stroke-width="5"
+                      opacity="0.18"
+                    />
+                    <ellipse
+                      cx="240"
+                      cy="240"
+                      rx="206"
+                      ry="62"
+                      stroke="url(#ringPrimaryGrad)"
+                      stroke-width="1.55"
+                      opacity="0.92"
+                    />
+                    <ellipse
+                      cx="240"
+                      cy="240"
+                      rx="194"
+                      ry="57"
+                      stroke="url(#ringPrimaryGrad)"
+                      stroke-width="0.75"
+                      opacity="0.46"
                     />
                   </g>
-                  <g transform="rotate(28 240 240)">
+                </g>
+
+                <g transform="rotate(24 240 240)">
+                  <g clip-path="url(#frontArcClip)">
                     <ellipse
                       cx="240"
                       cy="240"
-                      rx="146"
-                      ry="44"
-                      stroke="url(#ringCyanGrad)"
-                      stroke-width="1.15"
-                      opacity="0.72"
+                      rx="172"
+                      ry="48"
+                      stroke="url(#ringSecondaryGrad)"
+                      stroke-width="4"
+                      opacity="0.14"
+                    />
+                    <ellipse
+                      cx="240"
+                      cy="240"
+                      rx="172"
+                      ry="48"
+                      stroke="url(#ringSecondaryGrad)"
+                      stroke-width="1.2"
+                      opacity="0.78"
+                    />
+                  </g>
+                </g>
+
+                <g transform="rotate(-28 240 240)">
+                  <g clip-path="url(#frontArcClip)">
+                    <ellipse
+                      cx="240"
+                      cy="240"
+                      rx="224"
+                      ry="74"
+                      stroke="url(#ringOuterGrad)"
+                      stroke-width="0.9"
+                      stroke-dasharray="3 7"
+                      opacity="0.52"
                     />
                   </g>
                 </g>
@@ -489,32 +574,32 @@
                   <circle
                     cx="240"
                     cy="240"
-                    r="112"
-                    stroke="rgba(96, 165, 250, 0.14)"
-                    stroke-width="0.9"
-                    stroke-dasharray="2 8"
+                    r="128"
+                    stroke="rgba(0, 223, 255, 0.14)"
+                    stroke-width="0.85"
+                    stroke-dasharray="2 9"
                   />
                 </g>
 
                 <!-- Orbiting Luminous Satellites / Nodes -->
                 <g class="orbital-ring-group orbital-ring-sat-1">
-                  <circle cx="394" cy="192" r="10" fill="url(#nodeGlowBlue)" />
-                  <circle cx="394" cy="192" r="2.6" fill="#e0f2fe" />
+                  <circle cx="424" cy="186" r="10.5" fill="url(#nodeGlowBlue)" />
+                  <circle cx="424" cy="186" r="2.6" fill="#f5f7ff" />
                 </g>
 
                 <g class="orbital-ring-group orbital-ring-sat-2">
-                  <circle cx="118" cy="306" r="9" fill="url(#nodeGlowViolet)" />
-                  <circle cx="118" cy="306" r="2.2" fill="#ede9fe" />
+                  <circle cx="98" cy="312" r="9.5" fill="url(#nodeGlowViolet)" />
+                  <circle cx="98" cy="312" r="2.3" fill="#fdf4ff" />
                 </g>
 
                 <!-- Floating Cosmic Particles -->
                 <g class="orbital-particles">
-                  <circle class="orbital-particle p1" cx="104" cy="138" r="2.2" fill="#93c5fd" />
-                  <circle class="orbital-particle p2" cx="378" cy="126" r="1.8" fill="#a5b4fc" />
-                  <circle class="orbital-particle p3" cx="396" cy="298" r="2.4" fill="#38bdf8" />
-                  <circle class="orbital-particle p4" cx="136" cy="378" r="1.9" fill="#60a5fa" />
-                  <circle class="orbital-particle p5" cx="256" cy="76" r="1.6" fill="#c4b5fd" />
-                  <circle class="orbital-particle p6" cx="218" cy="404" r="2" fill="#93c5fd" />
+                  <circle class="orbital-particle p1" cx="92" cy="128" r="2.2" fill="#00dfff" />
+                  <circle class="orbital-particle p2" cx="388" cy="116" r="1.8" fill="#e02bff" />
+                  <circle class="orbital-particle p3" cx="404" cy="306" r="2.4" fill="#00dfff" />
+                  <circle class="orbital-particle p4" cx="126" cy="384" r="1.9" fill="#367bff" />
+                  <circle class="orbital-particle p5" cx="258" cy="64" r="1.6" fill="#eb6eff" />
+                  <circle class="orbital-particle p6" cx="216" cy="414" r="2" fill="#00dfff" />
                 </g>
               </svg>
             </div>
@@ -554,94 +639,6 @@
                 <span class="about-meta-value">ML Engineering &amp; Applied AI</span>
               </div>
             </div>
-          </div>
-
-          <div class="about-visual-card surface-card fade-element" aria-hidden="true">
-            <div class="about-visual-caption">
-              <span>ML ENGINEERING WORKFLOW</span>
-              <span>END-TO-END</span>
-            </div>
-
-            <svg
-              class="pipeline-diagram-svg"
-              viewBox="0 0 420 230"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <rect x="1" y="1" width="418" height="228" rx="10" fill="#080B14" stroke="#1E293B" />
-              <path
-                d="M72 64 H158 M262 64 H348 M210 92 V132 M105 162 H315"
-                stroke="#334155"
-                stroke-width="1.5"
-                stroke-dasharray="4 4"
-              />
-              <path d="M158 64 H172" stroke="#3B82F6" stroke-width="2" />
-              <path d="M262 64 H276" stroke="#8B5CF6" stroke-width="2" />
-
-              <rect x="18" y="36" width="108" height="56" rx="8" fill="#0F131B" stroke="#334155" />
-              <circle cx="34" cy="54" r="4" fill="#60A5FA" />
-              <text
-                x="44"
-                y="58"
-                fill="#F8FAFC"
-                font-family="monospace"
-                font-size="11"
-                font-weight="600"
-              >
-                01. INGEST
-              </text>
-              <text x="30" y="76" fill="#94A3B8" font-family="sans-serif" font-size="10">
-                Clean &amp; Align
-              </text>
-
-              <rect x="156" y="36" width="108" height="56" rx="8" fill="#0F131B" stroke="#3B82F6" />
-              <circle cx="172" cy="54" r="4" fill="#3B82F6" />
-              <text
-                x="182"
-                y="58"
-                fill="#F8FAFC"
-                font-family="monospace"
-                font-size="11"
-                font-weight="600"
-              >
-                02. SPLIT
-              </text>
-              <text x="168" y="76" fill="#94A3B8" font-family="sans-serif" font-size="10">
-                Leakage-Free CV
-              </text>
-
-              <rect x="294" y="36" width="108" height="56" rx="8" fill="#0F131B" stroke="#8B5CF6" />
-              <circle cx="310" cy="54" r="4" fill="#A78BFA" />
-              <text
-                x="320"
-                y="58"
-                fill="#F8FAFC"
-                font-family="monospace"
-                font-size="11"
-                font-weight="600"
-              >
-                03. MODEL
-              </text>
-              <text x="306" y="76" fill="#94A3B8" font-family="sans-serif" font-size="10">
-                Trees &amp; 1D-CNN
-              </text>
-
-              <rect x="62" y="134" width="296" height="66" rx="8" fill="#111622" stroke="#334155" />
-              <circle cx="80" cy="155" r="4" fill="#60A5FA" />
-              <text
-                x="92"
-                y="159"
-                fill="#F8FAFC"
-                font-family="monospace"
-                font-size="11"
-                font-weight="600"
-              >
-                04. UNSEEN EVALUATION &amp; BENCHMARKING
-              </text>
-              <text x="80" y="180" fill="#CBD5E1" font-family="sans-serif" font-size="10.5">
-                Subject &amp; Temporal Holdout · Baselines · Latency
-              </text>
-            </svg>
           </div>
         </div>
       </section>
